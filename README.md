@@ -62,7 +62,7 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 | `back` | agent | Définit le contrat de l'API avec toi, puis code les routes, la logique et les tests. |
 | `design` | agent | Recherche l'inspiration ciblée sur le projet, te propose trois variantes, puis écrit `DESIGN.md` et les maquettes Figma. Gère aussi les refontes. |
 | `front` | agent | Présente son plan avec toi, puis code les écrans React d'après `DESIGN.md`, les maquettes Figma et `API.md`, avec tests et vérification visuelle. |
-| `auditeur` | agent | Passe le projet en revue (sécurité, cohérence, qualité, tests, performance, accessibilité), écrit `AUDIT.md` et les tests de bout en bout. Ne corrige pas : indique quel agent doit corriger. |
+| `auditeur` | agent | Passe le projet en revue (sécurité, cohérence, qualité, tests, performance, accessibilité), écrit `AUDIT.md` et les tests de bout en bout. Un nouvel audit range l'ancien dans `audits/` (un fichier daté par audit) et reprend dans `AUDIT.md` les points restés ouverts. Ne corrige pas : indique quel agent doit corriger. |
 | `chercheur` | agent | Petit agent en lecture seule, sur Haiku : trouve des fichiers, collecte et extrait des informations, et rend des résultats avec chemin et numéro de ligne. Lancé par la session principale, le chef ou les autres agents pour leurs recherches larges. |
 | `pgadmin` | MCP | Lit les bases PostgreSQL à partir des serveurs de pgAdmin (voir ci-dessous). |
 | `playwright` | MCP | Navigateur invisible et isolé (jamais ton vrai Chrome) : les agents `design`, `front` et `auditeur` s'en servent pour regarder des pages en capture d'écran (inspiration, vérification des écrans). |
