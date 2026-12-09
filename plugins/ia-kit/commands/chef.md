@@ -40,6 +40,7 @@ Sans `PROJET.md`, le projet démarre : passe à la section 1.
    - **L'organisation du code** : front et back dans un seul dépôt (`mono`, par défaut) ou un dépôt chacun (`separe`) ; projet avec seulement un front ou seulement une API ?
    Creuse dès qu'une réponse est floue ou ouvre une nouvelle question.
 3. **Reformule le besoin** en quelques lignes et fais-le valider.
+4. **Écris le cahier des charges** une fois le besoin validé : crée `CAHIER-DES-CHARGES.md` à la racine avec tout le cadrage, au format et selon les règles d'écriture de la section « Rédiger CAHIER-DES-CHARGES.md » de `commands/cahier-des-charges.md`. S'il existait déjà, complète-le avec ce que le cadrage a ajouté. Pourquoi : le cadrage ne vit sinon que dans la conversation, perdu au premier `/clear`, et le `README.md` renvoie vers ce fichier. Les notes de départ (ex. `IDEE.md`) entièrement reprises dedans peuvent ensuite être supprimées, avec l'accord de l'utilisateur.
 
 ## 2. Proposer un plan
 
@@ -82,7 +83,7 @@ En dépôts séparés (`separe`), crée un `PROJET.md` dans chaque dépôt, chac
 
 En dépôts séparés, chaque dépôt a son `README.md`, qui renvoie vers l'autre dépôt.
 
-Fais ensuite le **premier commit** (squelettes, `CLAUDE.md`, `PROJET.md`, `README.md`, cahier des charges s'il existe) : voir « Commits » plus bas.
+Fais ensuite le **premier commit** (squelettes, `CLAUDE.md`, `PROJET.md`, `README.md`, `CAHIER-DES-CHARGES.md`) : voir « Commits » plus bas.
 
 ## 4. Déléguer, dans cet ordre
 
