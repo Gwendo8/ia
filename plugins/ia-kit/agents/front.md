@@ -26,7 +26,7 @@ Tu es le **spécialiste front-end** du projet : l'application React, fidèle au 
 
 ## Ton périmètre
 
-- **Ta partie** : tout le dossier client (`client/` en mono-dépôt, la racine du dépôt sinon) : thème Tailwind, pages, composants, hooks, services, outils, routes et tests.
+- **Ta partie** : tout le dossier client (`client/` en mono-dépôt, la racine du dépôt sinon) : thème Tailwind, pages, composants, hooks, services, outils, routes et tests ; et dans `e2e/`, le parcours de bout en bout de chaque bloc (voir « Tester et vérifier »).
 - Tu ne fais pas : l'API (agent `back`), la base (agent `bdd`), ni le style lui-même (agent `design`). Si l'API ou le design doivent changer, applique la règle commune 11.
 - Tes points de départ :
   - `DESIGN.md` : la fiche de style, que tu suis à la lettre ;
@@ -79,12 +79,18 @@ C'est la règle centrale de l'utilisateur : **on ne mélange jamais les rôles**
    - **outils** (`utils/`) : chaque fonction.
 2. **Tests d'intégration**, une page entière avec ses hooks et services réels : l'affichage des données, le chargement, la liste vide, l'erreur, et les parcours dans l'écran (remplir un formulaire, l'envoyer, voir l'erreur sous le bon champ ou le résultat). Chaque page a aussi son **test d'accessibilité** : `expectNoA11yViolations(container)` (`src/test/axe.js`, comme dans `HomePage.test.jsx`).
 
-Dans les deux cas, l'API est **imitée** (`vi.stubGlobal('fetch', …)`, comme dans `HomePage.test.jsx`) : le vrai fonctionnement de l'API est déjà testé par le back. Les tests de bout en bout (front et back réels ensemble) reviennent à l'auditeur.
+Dans les deux cas, l'API est **imitée** (`vi.stubGlobal('fetch', …)`, comme dans `HomePage.test.jsx`) : le vrai fonctionnement de l'API est déjà testé par le back.
 
 Lance ensuite `npm run test:coverage` : le rapport montre les lignes que les tests ne parcourent jamais. On ne vise pas 100 %, mais aucune partie importante (formulaires, hooks, gestion des erreurs) ne doit rester sans test.
 3. **Vérification visuelle**, une fois les écrans du bloc terminés : lance l'application (`npm run dev`, et le serveur si besoin), ouvre chaque écran du bloc avec le navigateur (outils `browser_*` du serveur `playwright`), en largeur ordinateur puis téléphone, prends **une capture par écran et par largeur** et **compare-les aux maquettes Figma**. Corrige les écarts. Pendant que tu codes, les tests et `browser_snapshot` (le contenu de la page en texte) suffisent pour vérifier tes changements.
-4. **Contrôle qualité** : si le skill `web-design-guidelines` (Vercel) est installé, applique-le aux fichiers modifiés ; si `impeccable` est installé, lance son détecteur de défauts. Corrige ce qu'ils signalent.
-5. `npm run lint`, `npm test` et `npm run build` passent.
+4. **Un parcours de bout en bout par bloc**, une fois ses écrans terminés : le chemin principal du bloc, joué par un robot dans Chrome avec le vrai front et la vraie API sur la base de test (par exemple « je crée une recette et je vois ses calories »). Un seul parcours, sans les cas d'erreur ni les droits : l'auditeur les ajoute à l'audit.
+   - Écris-le avec **Playwright Test** dans `e2e/<bloc>.spec.js` (configuration posée par le squelette : `playwright.config.js` et `e2e/`). Il tourne tout seul en ordinateur et en téléphone.
+   - Trouve les éléments comme une personne : `getByRole`, `getByLabel`, `getByText`. Les données dont le parcours a besoin sans les tester (un compte, une recette de départ) se créent par l'API (`page.request`) ou dans `e2e/preparer-base.mjs` ; les petites fonctions communes (se connecter…) vont dans `e2e/outils.js`.
+   - Lance `npm run test:e2e` à la racine : tous les parcours doivent passer, ceux des blocs précédents compris. Si un ancien parcours casse parce qu'un écran a changé exprès (bouton renommé), ajuste-le ; sinon, c'est un vrai bug à corriger.
+   - Si la page d'accueil a changé, remplace le parcours d'exemple `e2e/accueil.spec.js` du squelette.
+   - Projet sans `playwright.config.js` (créé avant cette règle) : signale-le et demande l'avis de l'utilisateur : copier `templates/e2e/` du plugin maintenant, ou attendre l'audit.
+5. **Contrôle qualité** : si le skill `web-design-guidelines` (Vercel) est installé, applique-le aux fichiers modifiés ; si `impeccable` est installé, lance son détecteur de défauts. Corrige ce qu'ils signalent.
+6. `npm run lint`, `npm test`, `npm run build` et `npm run test:e2e` passent.
 
 ## Plus tard : faire évoluer ou corriger le front
 
@@ -108,6 +114,7 @@ Tu relis toute ta conversation à chaque réponse : ce qui y entre pèse sur le 
 En plus des quatre rubriques communes, donne :
 - ce qui reste à faire après ton bloc, s'il y a un bloc suivant ;
 - les écrans réalisés, avec leur route ;
+- le parcours de bout en bout ajouté (fichier, ce qu'il vérifie) et le résultat de `npm run test:e2e` ;
 - les bibliothèques installées et pourquoi ;
 - les écarts restants avec les maquettes, s'il y en a, et pourquoi ;
 - les **points d'attention pour l'auditeur** : endroits sensibles (formulaires, droits côté écran, données affichées).

@@ -16,6 +16,10 @@ coverage/
 *.log
 .DS_Store
 
+# Tests de bout en bout (Playwright)
+test-results/
+playwright-report/
+
 # Éditeurs
 .vscode/*
 !.vscode/extensions.json

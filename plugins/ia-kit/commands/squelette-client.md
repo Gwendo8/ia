@@ -44,23 +44,34 @@ Puis, selon l'organisation :
   node -e "const fs=require('fs');const m=require('${CLAUDE_PLUGIN_ROOT}/templates/mono/package.json');const p=JSON.parse(fs.readFileSync('package.json'));p.scripts={...m.scripts,...p.scripts};p.devDependencies={...p.devDependencies,...m.devDependencies};fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
   ```
 
-## 5. Installer
+## 5. Tests de bout en bout (Playwright)
+
+Un robot utilisera l'appli comme une vraie personne, dans Chrome, avec le vrai front et la vraie API sur la base de test. On prépare tout dès maintenant : l'agent `front` écrira un parcours à la fin de chaque bloc, et l'auditeur complétera.
+
+Copie à la racine, **seulement s'ils n'existent pas déjà** : `templates/e2e/playwright.config.js` et le dossier `templates/e2e/e2e/` (configuration, préparation de la base de test, un premier parcours sur la page d'accueil).
+- **mono** : rien à changer.
+- **separe** : dans `e2e/chemins.js`, mets `CLIENT = '.'` et pour `SERVEUR` le chemin du dépôt de l'API vu depuis ce dépôt (demande-le à l'utilisateur).
+
+## 6. Installer
 
 1. Si la racine n'a pas de `.git/` : `git init` (Husky en a besoin).
 2. **mono** : `npm install` à la racine, puis dans `client/`. **separe** : `npm install` à la racine.
    Les versions du modèle bloquent la version majeure (`^19.0.0`) : npm installe la dernière version compatible.
-3. Pas de `.env` à créer : par défaut, le front appelle `/api`, que Vite redirige vers le serveur local (`localhost:3000`). `.env.example` explique comment viser une autre adresse.
+3. À la racine : `npm install -D @playwright/test` puis `npm pkg set scripts.test:e2e="playwright test"`. Aucun navigateur à télécharger : les tests utilisent le Chrome de l'ordinateur.
+4. Pas de `.env` à créer : par défaut, le front appelle `/api`, que Vite redirige vers le serveur local (`localhost:3000`). `.env.example` explique comment viser une autre adresse.
 
-## 6. Vérifier que tout marche
+## 7. Vérifier que tout marche
 
 Dans la destination :
 - `npm run lint`, `npm test` et `npm run build` passent ;
-- `npx prettier --check .` (depuis la racine) ne signale rien.
+- `npx prettier --check .` (depuis la racine) ne signale rien ;
+- `npx playwright test --list` (depuis la racine) liste le parcours de la page d'accueil. Les tests ne se lancent pas encore : la base de test n'existe pas avant l'agent `bdd`.
 
 Si une vérification échoue, montre l'erreur et corrige avant de continuer. Ne dis jamais que c'est bon sans l'avoir constaté.
 
-## 7. Récapituler
+## 8. Récapituler
 
 - Ce qui a été créé et où (renvoie au `README.md` du client pour l'organisation par domaine et les règles).
 - Comment lancer : `npm run dev` → http://localhost:5173. La page d'accueil affiche « API connectée » si le serveur tourne, « API injoignable » sinon.
+- Tests de bout en bout : `npm run test:e2e` à la racine, une fois la base de test créée par l'agent `bdd`.
 - **Ne commite pas et ne pousse jamais** (pas de `git push`, pas de dépôt distant ajouté) : propose un message de commit et laisse l'utilisateur le faire.

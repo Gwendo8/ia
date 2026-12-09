@@ -48,7 +48,7 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 | --- | --- | --- |
 | `/cahier-des-charges` | commande | Part de ton idée de projet, te pose des questions thème par thème, puis rédige `CAHIER-DES-CHARGES.md` (à donner ensuite à `/chef`). Ne fait aucun choix technique. |
 | `/chef` | commande | Chef de projet : cadre un nouveau projet, découpe le travail et dirige les agents spécialistes, et reprend un projet en cours depuis `PROJET.md`. Si le projet sort de la stack habituelle (autre langage), s'arrête et décide avec toi avant de lancer squelettes ou agents. Choisit pour chaque étape qui fait le travail (son agent ou lui-même) avec la règle `regles/qui-fait-le-travail.md`, et quand il le fait lui-même, applique en entier le fichier de l'agent. Découpe les étapes longues (`back`, `front`, `auditeur`) en blocs, un agent par bloc. Crée le `README.md` du projet au cadrage (page d'accueil du dépôt) et le relit à la livraison. Commite lui-même chaque étape validée (lint et tests verts avant), jamais de push. |
-| `/squelette-client` | commande | Crée le squelette du client (React + Vite + Tailwind). Arguments : `[nom-du-projet] [mono\|separe]`. |
+| `/squelette-client` | commande | Crée le squelette du client (React + Vite + Tailwind), avec les tests de bout en bout prêts à l'emploi (Playwright, base de test, un premier parcours). Arguments : `[nom-du-projet] [mono\|separe]`. |
 | `/squelette-server` | commande | Crée le squelette du serveur (Node.js + Express + Sequelize). Mêmes arguments. |
 | `/bdd` | commande | Lance le spécialiste base de données directement dans la conversation. |
 | `/back` | commande | Lance le spécialiste API directement dans la conversation. |
@@ -61,8 +61,8 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 | `bdd` | agent | Conçoit le schéma avec toi, puis crée la base, les migrations et les modèles (PostgreSQL + Sequelize). |
 | `back` | agent | Définit le contrat de l'API avec toi, puis code les routes, la logique et les tests. |
 | `design` | agent | Recherche l'inspiration ciblée sur le projet, te propose trois variantes, puis écrit `DESIGN.md` et les maquettes Figma. Gère aussi les refontes. |
-| `front` | agent | Présente son plan avec toi, puis code les écrans React d'après `DESIGN.md`, les maquettes Figma et `API.md`, avec tests et vérification visuelle. |
-| `auditeur` | agent | Passe le projet en revue (sécurité, cohérence, qualité, tests, performance, accessibilité), écrit `AUDIT.md` et les tests de bout en bout. Un nouvel audit range l'ancien dans `audits/` (un fichier daté par audit) et reprend dans `AUDIT.md` les points restés ouverts. Ne corrige pas : indique quel agent doit corriger. |
+| `front` | agent | Présente son plan avec toi, puis code les écrans React d'après `DESIGN.md`, les maquettes Figma et `API.md`, avec tests et vérification visuelle. Écrit un parcours de bout en bout (Playwright) à la fin de chaque bloc. |
+| `auditeur` | agent | Passe le projet en revue (sécurité, cohérence, qualité, tests, performance, accessibilité), écrit `AUDIT.md` et complète les tests de bout en bout du front (droits, erreurs, parcours manquants). Un nouvel audit range l'ancien dans `audits/` (un fichier daté par audit) et reprend dans `AUDIT.md` les points restés ouverts. Ne corrige pas : indique quel agent doit corriger. |
 | `chercheur` | agent | Petit agent en lecture seule, sur Haiku : trouve des fichiers, collecte et extrait des informations, et rend des résultats avec chemin et numéro de ligne. Lancé par la session principale, le chef ou les autres agents pour leurs recherches larges. |
 | `pgadmin` | MCP | Lit les bases PostgreSQL à partir des serveurs de pgAdmin (voir ci-dessous). |
 | `playwright` | MCP | Navigateur invisible et isolé (jamais ton vrai Chrome) : les agents `design`, `front` et `auditeur` s'en servent pour regarder des pages en capture d'écran (inspiration, vérification des écrans). |
@@ -148,6 +148,7 @@ plugins/ia-kit/
 │                                 #   (commun/.husky/projet-sync.sh = script des hooks projet-sync)
 │                                 #   (commun/.husky/commit-msg = retire Co-Authored-By Claude des commits)
 │                                 #   (commun/.husky/path.sh = retrouve node, npx et claude quand le PATH est réduit)
+│                                 #   (e2e/ = configuration des tests de bout en bout Playwright)
 ├── .mcp.json                     # déclare les serveurs MCP du plugin
 ├── mcp/pgadmin/                  # code du MCP pgadmin (dist/ = version compilée, commitée)
 └── hooks/                        # hooks (actions automatiques)
