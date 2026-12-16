@@ -13,6 +13,6 @@ Ce qui est déjà fait :
 
 Pistes à creuser :
 
-- Modèle de déploiement dans `templates/deploiement/` (2026-12-16 : `compose.yaml`, `Dockerfile`, `Caddyfile` avec les en-têtes de sécurité, workflows dev et prod). Reste à décider qui le copie dans un projet (squelettes ou commande à part).
+- Modèle de déploiement dans `templates/deploiement/`, copié par `/mise-en-ligne` (2026-12-16, choix de l'utilisatrice) : `compose.yaml`, `Dockerfile`, `Caddyfile` avec les en-têtes de sécurité, workflows dev et prod, script du runner, `DEPLOIEMENT.md`.
 - Faire vérifier les en-têtes par l'agent `auditeur` à chaque audit (il a trouvé le manque dans Mijote, mais ce n'est pas encore une étape écrite).
 - Le reste à voir ensemble : sauvegardes, mises à jour des dépendances (`npm audit`), limites de requêtes, comptes et mots de passe, réglages de Cloudflare.

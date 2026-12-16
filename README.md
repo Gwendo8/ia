@@ -55,6 +55,7 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 | `/design` | commande | Lance le designer directement dans la conversation. |
 | `/front` | commande | Lance le spécialiste front-end directement dans la conversation. |
 | `/auditeur` | commande | Lance un audit complet ou ciblé directement dans la conversation. |
+| `/mise-en-ligne` | commande | Prépare la mise en ligne du projet sur le serveur maison : copie les modèles de `templates/deploiement/` (Docker, `Caddyfile` avec les en-têtes de sécurité, workflows GitHub dev et prod, script du runner), les adapte au projet (adresses, fichiers envoyés, ouvertures du `Caddyfile` justifiées) et écrit le pas-à-pas `DEPLOIEMENT.md` des étapes sur le serveur. Ne déploie rien et ne touche pas au serveur : ce sont les workflows qui déploient, la dev à chaque push, la prod par bouton. Argument : `[adresse-prod]`. |
 | `/etat-serveur` | commande | Bilan de santé du serveur maison joignable en SSH : Proxmox (VM allumées, stockages, température, noyau à redémarrer) et chaque VM (services, runners GitHub, conteneurs Docker, adresses publiques des applis, disque, mémoire, mises à jour, erreurs des dernières 24 h). Lecture seule : ne modifie rien, ne relance rien. Argument : `[hôtes-ssh…]` (par défaut `proxmox`, `dev` et `prod`). |
 | `/mesure-agents` | commande | Mesure ce qu'a consommé une session : la conversation principale, chaque agent et ses sous-agents, modèle par modèle (Opus, Sonnet, Haiku), avec le contexte maximal et un équivalent en tarif API. Sert à vérifier qu'un réglage (délégation, blocs…) fait vraiment gagner du quota. Lecture seule. Arguments : `[id-de-session] [dossier-du-projet]`, par défaut la conversation en cours. |
 | `/menage-memoire` | commande | Ménage mensuel de la mémoire : relit ton `~/.claude/CLAUDE.md`, le journal des erreurs et la mémoire du projet, revérifie les faits supposés ou faciles à contrôler, repère ce qui est périmé, en double, contradictoire, mal rangé ou trop long, et propose les corrections. Ne modifie rien sans ton accord, point par point. |
@@ -152,13 +153,13 @@ plugins/ia-kit/
 ├── commands/<nom>.md             # commandes /slash
 ├── agents/<nom>.md               # sous-agents
 ├── scripts/                      # scripts lancés par les commandes (mesure-agents.mjs)
-├── templates/                    # modèles copiés par /squelette-client et /squelette-server
+├── templates/                    # modèles copiés par /squelette-client, /squelette-server et /mise-en-ligne
 │                                 #   (commun/.husky/projet-sync.sh = script des hooks projet-sync)
 │                                 #   (commun/.husky/commit-msg = retire Co-Authored-By Claude des commits)
 │                                 #   (commun/.husky/path.sh = retrouve node, npx et claude quand le PATH est réduit)
 │                                 #   (e2e/ = configuration des tests de bout en bout Playwright)
-│                                 #   (deploiement/ = mise en ligne sur le serveur maison : Docker, Caddy avec
-│                                 #    les en-têtes de sécurité, workflows GitHub dev et prod ; copié à la main pour l'instant)
+│                                 #   (deploiement/ = copié par /mise-en-ligne : Docker, Caddy avec les en-têtes
+│                                 #    de sécurité, workflows GitHub dev et prod, script du runner, DEPLOIEMENT.md)
 ├── .mcp.json                     # déclare les serveurs MCP du plugin
 ├── mcp/pgadmin/                  # code du MCP pgadmin (dist/ = version compilée, commitée)
 └── hooks/                        # hooks (actions automatiques)
