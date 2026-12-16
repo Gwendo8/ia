@@ -1,14 +1,18 @@
 #!/usr/bin/env node
-// Surveille le contexte des agents back, front et auditeur (hook PostToolUse).
-// Un agent relit toute sa conversation à chaque réponse : au-delà du seuil, chaque
-// réponse coûte cher en quota. Le hook lui demande alors de finir sa fonctionnalité
-// en cours et de rendre la main au chef, qui lance un agent neuf pour la suite.
+// Surveille la taille du contexte : celui des agents back, front et auditeur (hook PostToolUse) et celui de la conversation principale (hook UserPromptSubmit).
+// Claude relit tout son contexte à chaque réponse : au-delà du seuil, chaque réponse
+// coûte cher en quota. L'agent finit alors sa fonctionnalité et rend la main au chef ;
+// dans la conversation principale, Claude prévient l'utilisateur qu'il vaut mieux en
+// ouvrir une nouvelle, à un moment calme.
 // Il ne bloque jamais rien : en cas de doute ou d'erreur, il se tait.
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 
 const SEUIL_TOKENS = Number(process.env.IA_KIT_SEUIL_CONTEXTE) || 250000
+// Conversation principale : seuil plus bas, elle sert surtout à discuter et décider.
+const SEUIL_CONVERSATION = Number(process.env.IA_KIT_SEUIL_CONVERSATION) || 150000
+const RAPPEL_CONVERSATION_TOUS_LES = 20
 // Repli si le fichier de l'agent est illisible : on compte les appels d'outils.
 const SEUIL_APPELS = Number(process.env.IA_KIT_SEUIL_APPELS) || 50
 const RAPPEL_TOUS_LES = 10
@@ -52,15 +56,41 @@ function lireEtat(fichier) {
   }
 }
 
+// Conversation principale (à chaque message de l'utilisateur) : rappel au passage du seuil,
+// puis tous les 20 messages tant que la conversation continue.
+function surveillerConversation(dossier, transcript, session) {
+  if (!session) return
+  const contexte = lireContexte([transcript])
+  if (contexte === null) return
+  const fichierEtat = join(dossier, `conversation-${session}.json`)
+  const etat = lireEtat(fichierEtat)
+  etat.appels += 1
+  const rappelDu = etat.dernierRappel === null || etat.appels - etat.dernierRappel >= RAPPEL_CONVERSATION_TOUS_LES
+  if (contexte >= SEUIL_CONVERSATION && rappelDu) {
+    etat.dernierRappel = etat.appels
+    const message =
+      `Le contexte de cette conversation est devenu lourd (${Math.round(contexte / 1000)} 000 tokens) : chaque réponse relit tout et consomme beaucoup de quota. ` +
+      `Préviens l'utilisateur dans ta réponse, en une phrase, qu'il vaut mieux ouvrir une nouvelle conversation. Fais-le à un moment calme : ` +
+      `si une tâche est en cours, termine-la d'abord (et commite si c'est prévu). Donne-lui alors le message à coller pour reprendre : ` +
+      `où on en est, ce qui reste à faire, les fichiers à lire (PROJET.md s'il existe).`
+    process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: message } }))
+  }
+  writeFileSync(fichierEtat, JSON.stringify(etat))
+}
+
 function main() {
   const entree = JSON.parse(readFileSync(0, 'utf8'))
   const { agent_id: agentId, agent_type: agentType, transcript_path: transcript, session_id: session } = entree
-  if (!agentId || !agentType || !transcript) return // session principale : pas concernée
+  const dossier = join(tmpdir(), 'ia-kit-contexte')
+  mkdirSync(dossier, { recursive: true })
+  if (entree.hook_event_name === 'UserPromptSubmit') {
+    if (!agentId && transcript) surveillerConversation(dossier, transcript, session)
+    return
+  }
+  if (!agentId || !agentType || !transcript) return // session principale : surveillée à chaque message, plus haut
   const nom = agentType.split(':').pop()
   if (!AGENTS_SURVEILLES.includes(nom)) return
 
-  const dossier = join(tmpdir(), 'ia-kit-contexte')
-  mkdirSync(dossier, { recursive: true })
   const fichierEtat = join(dossier, `${agentId}.json`)
   const etat = lireEtat(fichierEtat)
   etat.appels += 1
