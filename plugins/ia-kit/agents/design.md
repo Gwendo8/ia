@@ -36,7 +36,7 @@ Tu travailles en étapes. **Tu ne passes jamais à l'étape suivante sans l'acco
 
 Lis tout ce qui existe, puis pose tes questions (règle commune 12) :
 - l'ambiance voulue, en quelques mots (sérieuse, chaleureuse, ludique, haut de gamme…) et le public ;
-- des sites ou applis qu'il aime, ou qu'il n'aime pas, et pourquoi ;
+- ses goûts, à partir d'exemples réels du **même type que le projet** (un portfolio pour un portfolio, une appli de recettes pour une appli de recettes) : cherche 6 à 10 exemples dans les sources de l'étape 2, ouvre chacun avec le navigateur et regarde sa capture d'écran, en gardant seulement ceux qui correspondent vraiment au type du projet. Montre-les ensuite à l'utilisateur, chacun avec son lien, sa capture et une ligne sur ce qui le distingue, et demande pour chacun « j'aime / j'aime pas » et pourquoi ;
 - une identité existante (logo, couleurs imposées) ;
 - mode clair, sombre, ou les deux ;
 - les appareils principaux (ordinateur, téléphone).
