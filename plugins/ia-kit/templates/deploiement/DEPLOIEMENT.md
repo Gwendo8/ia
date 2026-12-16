@@ -77,6 +77,7 @@ grep -oE '^[A-Z_]+=' /srv/__NOM_PROJET__/.env    # noms seulement, sans les vale
 - Le workflow lance lint et tests, puis le runner reconstruit les conteneurs et attend que `/api/health` réponde.
 - En cas d'échec : copier le journal de l'étape en rouge à Claude. Sur la VM : `cd /opt/__NOM_PROJET__ && docker compose logs --tail 80 api`.
 - Vérifier : https://__ADRESSE_DEV__ et https://__ADRESSE_DEV__/api/health, sur l'ordinateur et sur le téléphone.
+- Vérifier que les mises à jour arriveront tout de suite sur les téléphones : `curl -sI https://__ADRESSE_DEV__/ | grep -i cache-control` doit afficher `cache-control: no-cache`. Sinon, Cloudflare garde l'ancienne version 4 h : régler le domaine sur « Caching → Configuration → Browser Cache TTL → Respect Existing Headers » (une fois par domaine, voir les notes du serveur).
 
 ## 7. Prod
 
@@ -86,6 +87,7 @@ Refaire les étapes 2 à 6 sur la **VM prod** (`ssh prod`), avec :
 - le script lancé **sans adresse** : `bash /root/installer-runner-__NOM_PROJET__.sh vm-prod-__NOM_PROJET__ prod` (la prod prend l'adresse par défaut de `compose.yaml`) ;
 - `CORS_ORIGIN=https://__ADRESSE__` dans le `.env` ;
 - puis le déploiement par le bouton : onglet Actions, « Prod — déployer », **Run workflow**.
+- vérifier l'adresse de la prod comme à l'étape 6 (santé, `cache-control: no-cache`, ordinateur et téléphone).
 
 ## Mettre à jour à la main (sans GitHub)
 
