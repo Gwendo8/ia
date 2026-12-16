@@ -157,6 +157,8 @@ plugins/ia-kit/
 │                                 #   (commun/.husky/commit-msg = retire Co-Authored-By Claude des commits)
 │                                 #   (commun/.husky/path.sh = retrouve node, npx et claude quand le PATH est réduit)
 │                                 #   (e2e/ = configuration des tests de bout en bout Playwright)
+│                                 #   (deploiement/ = mise en ligne sur le serveur maison : Docker, Caddy avec
+│                                 #    les en-têtes de sécurité, workflows GitHub dev et prod ; copié à la main pour l'instant)
 ├── .mcp.json                     # déclare les serveurs MCP du plugin
 ├── mcp/pgadmin/                  # code du MCP pgadmin (dist/ = version compilée, commitée)
 └── hooks/                        # hooks (actions automatiques)

@@ -9,6 +9,13 @@ import routes from './routes/index.js';
 
 const app = express();
 
+// Derrière des intermédiaires (proxys), l'adresse du visiteur est dans l'en-tête X-Forwarded-For.
+// Sans ce réglage, toutes les requêtes auraient l'adresse du proxy et les limites compteraient tout le monde ensemble.
+// TRUST_PROXY dit combien en croire (voir config/env.js) : 1 par défaut en production, 2 sous Docker
+// (tunnel Cloudflare puis Traefik).
+const trustProxy = env.TRUST_PROXY ?? (env.NODE_ENV === 'production' ? 1 : 0);
+if (trustProxy > 0) app.set('trust proxy', trustProxy);
+
 // Sécurité de base
 app.use(helmet());
 app.use(cors({ origin: env.CORS_ORIGIN }));

@@ -1,0 +1,52 @@
+# __NOM_PROJET__ dans Docker (VM du serveur maison) : le serveur (API) et le site.
+# Traefik (installé à part, réseau « web ») les publie : /api vers le serveur, le reste vers le site.
+# La base est dans le serveur PostgreSQL commun à tous les projets de la VM (installé à part,
+# réseau « bases », nom d'hôte « postgres ») : une base « __NOM_PROJET__ » et un compte « __NOM_PROJET__ » à elle.
+#
+# Sur le serveur, hors du dépôt :
+#   - réglages et secrets dans APP_ENV_FILE (par défaut /srv/__NOM_PROJET__/.env, lisible par root et le groupe github),
+#     modèle : server/.env.example, avec NODE_ENV=production, TRUST_PROXY=2 et
+#     DATABASE_URL=postgres://__NOM_PROJET__:MOT_DE_PASSE@postgres:5432/__NOM_PROJET__ ;
+#   - en dev seulement, /opt/__NOM_PROJET__/.env avec APP_HOST=<adresse du dev>.
+# Mettre à jour : git pull, puis APP_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --build
+# (en temps normal, ce sont les workflows .github/workflows/dev.yml et prod.yml qui le font).
+
+services:
+  api:
+    build: ./server
+    restart: unless-stopped
+    env_file: ${APP_ENV_FILE:-/srv/__NOM_PROJET__/.env}
+    # Fichiers envoyés par les utilisateurs (photos…) : dossier branché sur le disque de la VM,
+    # pour qu'ils survivent à chaque nouvelle image. À décommenter si le projet en a besoin
+    # (et créer le dossier, au compte 1000 = « node » de l'image).
+    # volumes:
+    #   - ${APP_DATA:-/srv/__NOM_PROJET__/uploads}:/app/uploads
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.__NOM_PROJET__-api.rule=Host(`${APP_HOST:-__ADRESSE__}`) && PathPrefix(`/api`)
+      - traefik.http.routers.__NOM_PROJET__-api.entrypoints=web
+      - traefik.http.services.__NOM_PROJET__-api.loadbalancer.server.port=3000
+    networks:
+      - bases
+      - web
+
+  site:
+    build:
+      context: ./client
+      args:
+        APP_COMMIT: ${APP_COMMIT:-dev}
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.__NOM_PROJET__-site.rule=Host(`${APP_HOST:-__ADRESSE__}`)
+      - traefik.http.routers.__NOM_PROJET__-site.entrypoints=web
+      - traefik.http.services.__NOM_PROJET__-site.loadbalancer.server.port=80
+    networks:
+      - web
+
+networks:
+  # Réseau du serveur PostgreSQL commun : seul le serveur (api) y est branché, jamais le site ni Traefik
+  bases:
+    external: true
+  web:
+    external: true
