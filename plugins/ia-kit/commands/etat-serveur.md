@@ -28,7 +28,7 @@ echo "## allume_depuis"; uptime -p
 echo "## version"; pveversion
 echo "## vm"; qm list 2>/dev/null | tail -n +2 | awk '{print $1, $2, $3}'
 echo "## conteneurs_lxc"; pct list 2>/dev/null | tail -n +2
-echo "## stockages"; pvesm status 2>/dev/null | tail -n +2 | awk '{print $1, $3, $6}'
+echo "## stockages"; pvesm status 2>/dev/null | tail -n +2 | awk '{print $1, $3, $7}'
 echo "## services"
 for s in pve-cluster pvedaemon pveproxy pvestatd ssh tailscaled; do
   systemctl list-unit-files "$s.service" --no-legend 2>/dev/null | grep -q . && echo "$s $(systemctl is-active "$s")"
@@ -40,11 +40,13 @@ echo "## temperature"; for z in /sys/class/thermal/thermal_zone*/temp; do [ -f "
 echo "## noyau"; echo "en marche $(uname -r), installé $(ls /boot/vmlinuz-* 2>/dev/null | sed 's#.*/vmlinuz-##' | sort -V | tail -1)"
 echo "## mises_a_jour_en_attente"; apt list --upgradable 2>/dev/null | grep -c upgradable
 echo "## erreurs_24h"; journalctl -p err --since "-24h" --no-pager -q 2>/dev/null | wc -l
+exit 0
 BILAN
 ```
 
 - `vm` donne pour chaque VM son numéro, son nom et son état (`running` ou `stopped`) ; une VM que les notes disent en service doit être `running`.
 - `stockages` donne le nom, l'état et le pourcentage utilisé de chaque espace de stockage de Proxmox.
+- `memoire` : sur Proxmox, la mémoire réservée aux VM compte comme utilisée ; un chiffre haut est normal tant que les VM tournent bien.
 - `noyau` : si la version installée est plus récente que celle en marche, un redémarrage est en attente (Proxmox n'écrit pas de fichier pour le signaler).
 
 ## 3. Bilan d'une VM, en une seule connexion
@@ -72,6 +74,7 @@ echo "## erreurs_24h"
 for f in /etc/systemd/system/*.service; do
   [ -f "$f" ] && [ ! -L "$f" ] && n=$(basename "$f" .service) && [ "${n#snap.}" = "$n" ] && echo "$n $(journalctl -u "$n" -p err --since "-24h" --no-pager -q 2>/dev/null | wc -l)"
 done
+exit 0
 BILAN
 ```
 
@@ -92,7 +95,7 @@ Repères pour le verdict :
 | VM (Proxmox) | celles en service sont `running` | — | une VM attendue est `stopped` |
 | Conteneurs (VM) | tous `Up` | — | `Restarting`, ou `Exited` alors qu'attendu |
 | Disque, stockages | moins de 70 % | 70 à 85 % | plus de 85 % |
-| Place prise par Docker | peu récupérable | plusieurs Go récupérables | — |
+| Place prise par Docker | peu récupérable | plusieurs Go récupérables (souvent le cache de construction : `docker builder prune`) | — |
 | Température (Proxmox) | moins de 60 °C | 60 à 75 °C | plus de 75 °C |
 | Mises à jour en attente | 0 | quelques-unes | des dizaines depuis longtemps |
 | Redémarrage en attente | non | oui | — |
