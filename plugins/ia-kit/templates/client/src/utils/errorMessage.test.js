@@ -11,6 +11,13 @@ describe('getErrorMessage', () => {
     expect(getErrorMessage(new ApiError(500, 'Internal Server Error'))).not.toMatch(/Internal/);
   });
 
+  it('garde la phrase du back pour une panne d’un service extérieur (424)', () => {
+    expect(getErrorMessage(new ApiError(424, 'Le service météo ne répond pas, réessaie plus tard'))).toBe(
+      'Le service météo ne répond pas, réessaie plus tard',
+    );
+    expect(getErrorMessage(new ApiError(424, 'Erreur 424'))).toMatch(/erreur est survenue/);
+  });
+
   it('garde le message métier du back pour un conflit', () => {
     expect(getErrorMessage(new ApiError(409, 'Cet email est déjà utilisé'))).toBe(
       'Cet email est déjà utilisé',

@@ -19,6 +19,8 @@ export function getErrorMessage(error) {
     return error.details.length > 0 ? 'Certains champs sont à corriger.' : error.message;
   }
   if (error.status === 409) return error.message;
+  // 422 (demande impossible) et 424 (service extérieur en panne) : le back écrit la phrase
+  if ([422, 424].includes(error.status) && !error.message.startsWith('Erreur ')) return error.message;
   return messagesByStatus[error.status] ?? GENERIC;
 }
 

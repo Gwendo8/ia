@@ -3,10 +3,11 @@ const BASE_URL = `${import.meta.env.VITE_API_URL ?? ''}/api`;
 // Erreur lancée par apiFetch : garde le code HTTP et le détail des champs refusés par l'API.
 // Ne jamais afficher error.message tel quel : passer par utils/errorMessage.js.
 export class ApiError extends Error {
-  constructor(status, message, details = []) {
+  constructor(status, message, details = [], reason = null) {
     super(message);
     this.status = status; // 0 = serveur injoignable (réseau coupé, API arrêtée)
     this.details = details;
+    this.reason = reason; // étiquette d'un cas précis posée par le back (ex. 'outil-manquant'), sinon null
   }
 }
 
@@ -29,6 +30,7 @@ export async function apiFetch(path, options = {}) {
       response.status,
       data?.error?.message ?? `Erreur ${response.status}`,
       data?.error?.details ?? [],
+      data?.error?.reason ?? null,
     );
   }
   return data;
