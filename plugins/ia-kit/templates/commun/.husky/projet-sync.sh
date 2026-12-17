@@ -72,7 +72,7 @@ ecrire_marque() {
   rm -f "$TMP"
 }
 
-CONSIGNE="Mets à jour PROJET.md (relis-le juste avant) : les fichiers de chaque fonctionnalité concernée (carte), les statuts, et une ligne datée dans le journal. Ne touche pas à la dernière ligne ($ETIQUETTE)."
+CONSIGNE="Mets à jour PROJET.md (relis-le juste avant) : les fichiers de chaque fonctionnalité concernée (carte), les statuts, et une ligne datée d'une phrase dans le journal (au-delà de 10 lignes, déplace les plus anciennes à la fin de JOURNAL.md). Ne touche pas à la dernière ligne ($ETIQUETTE)."
 
 lire_marque
 if [ -z "$ANCIEN" ]; then

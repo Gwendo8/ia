@@ -71,7 +71,7 @@ Crée ensuite trois fichiers à la racine du projet :
 - **Fonctionnalités** : chacune avec son statut (à faire / en cours / faite) et **ses fichiers** (front, back, modèles, migrations). C'est la carte du projet : elle évite de fouiller tout le code pour retrouver une fonctionnalité.
 - **Décisions** : les choix importants et leur raison
 - **Pièges** : les problèmes rencontrés et comment les éviter
-- **Journal** : une ligne datée par étape importante. Une raison inconnue s'écrit « ❓ à demander » : elle sera demandée à l'utilisateur.
+- **Journal** : les 10 dernières étapes importantes, une ligne datée chacune, en une phrase (ce qui a été fait ; la raison d'un choix va dans « Décisions »). Au-delà de 10 lignes, déplace les plus anciennes à la fin de `JOURNAL.md` (créé au besoin, à côté de `PROJET.md`). `JOURNAL.md` ne se lit pas à la reprise : on y cherche seulement pour retrouver une étape ancienne. Pourquoi : `PROJET.md` est relu à chaque reprise, et un journal sans limite finissait par peser plus que tout le reste (portfolio : 55 % du fichier, 2026-12-17). Une raison inconnue s'écrit « ❓ à demander » : elle sera demandée à l'utilisateur.
 
 En dépôts séparés (`separe`), crée un `PROJET.md` dans chaque dépôt, chacun pour sa partie.
 
