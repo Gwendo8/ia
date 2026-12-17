@@ -106,7 +106,7 @@ function main() {
     const mesure = contexte === null ? `${etat.appels} appels d'outils` : `${Math.round(contexte / 1000)} 000 tokens de contexte`
     const message =
       `Ton contexte est devenu lourd (${mesure}) : chaque réponse relit tout et consomme beaucoup de quota. ` +
-      `Ne commence pas de nouvelle fonctionnalité. Termine celle en cours, mets à jour PROJET.md, puis rends ton compte rendu ` +
+      `Ne commence pas de nouvelle fonctionnalité. Termine celle en cours, mets à jour PROJET.md et sa fiche, puis rends ton compte rendu ` +
       `en indiquant ce qui reste à faire : le chef lancera un agent neuf pour la suite.`
     process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: message } }))
   }

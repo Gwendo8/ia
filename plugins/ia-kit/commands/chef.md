@@ -21,7 +21,7 @@ Les squelettes et les agents `bdd`, `back` et `front` sont construits pour elle.
 ## Reprise d'un projet en cours
 
 Avant tout, regarde si le dossier contient un `PROJET.md`. S'il existe, le projet est déjà lancé : l'utilisateur a probablement ouvert une nouvelle conversation entre deux étapes, pour garder la tienne légère.
-1. Lis `PROJET.md` (statuts, décisions, pièges, journal) et `CLAUDE.md`, puis vérifie l'état réel avec `git log` et la présence des livrables (`CAHIER-DES-CHARGES.md`, migrations et modèles, `DESIGN.md`, `API.md`, `AUDIT.md`).
+1. Lis `PROJET.md` (le sommaire : statuts, décisions, pièges, journal) et `CLAUDE.md`, sans ouvrir les fiches de `fonctionnalites/` : tu liras celle d'une fonctionnalité quand tu travailleras dessus. Si les entrées de « Fonctionnalités » dépassent 4 lignes (ancien format), propose à l'utilisateur de découper `PROJET.md` en sommaire et fiches, d'après `${CLAUDE_PLUGIN_ROOT}/regles/projet-md.md`. Vérifie ensuite puis vérifie l'état réel avec `git log` et la présence des livrables (`CAHIER-DES-CHARGES.md`, migrations et modèles, `DESIGN.md`, `API.md`, `AUDIT.md`).
 2. Résume en quelques lignes : les étapes faites, la prochaine étape de l'ordre de la section 4, et les points en attente (« ❓ à demander », validations non données, travail resté à moitié fait).
 3. Demande à l'utilisateur de confirmer, puis reprends à la prochaine étape. Le cadrage (section 1), le plan (section 2) et l'initialisation (section 3) sont déjà faits : rouvre-les seulement si l'utilisateur le demande.
 
@@ -65,15 +65,9 @@ Crée ensuite trois fichiers à la racine du projet :
 - La stack en une ligne
 - Les règles et conventions propres au projet
 - Les commandes terminal pour démarrer l'application (ex. `npm run dev` dans le front et dans le back)
-- Un renvoi vers `PROJET.md`, **sans l'importer** (pas de `@PROJET.md`, qui le chargerait à chaque session) : « PROJET.md décrit les fonctionnalités, les fichiers qui les composent, les décisions et les pièges. Avant de chercher dans le code pour modifier ou réparer une fonctionnalité, consulte sa section dans PROJET.md pour savoir directement quels fichiers ouvrir. »
+- Un renvoi vers `PROJET.md`, **sans l'importer** (pas de `@PROJET.md`, qui le chargerait à chaque session) : « PROJET.md est le sommaire du projet : fonctionnalités, fichiers principaux, décisions et pièges communs. Le détail de chaque fonctionnalité est dans sa fiche, `fonctionnalites/<nom>.md`. Avant de chercher dans le code pour modifier ou réparer une fonctionnalité, consulte son entrée dans PROJET.md puis sa fiche pour savoir directement quels fichiers ouvrir. »
 
-**`PROJET.md`** : le document vivant du projet, aussi détaillé que nécessaire.
-- **Fonctionnalités** : chacune avec son statut (à faire / en cours / faite) et **ses fichiers** (front, back, modèles, migrations). C'est la carte du projet : elle évite de fouiller tout le code pour retrouver une fonctionnalité.
-- **Décisions** : les choix importants et leur raison
-- **Pièges** : les problèmes rencontrés et comment les éviter
-- **Journal** : les 10 dernières étapes importantes, une ligne datée chacune, en une phrase (ce qui a été fait ; la raison d'un choix va dans « Décisions »). Au-delà de 10 lignes, déplace les plus anciennes à la fin de `JOURNAL.md` (créé au besoin, à côté de `PROJET.md`). `JOURNAL.md` ne se lit pas à la reprise : on y cherche seulement pour retrouver une étape ancienne. Pourquoi : `PROJET.md` est relu à chaque reprise, et un journal sans limite finissait par peser plus que tout le reste (portfolio : 55 % du fichier, 2026-12-17). Une raison inconnue s'écrit « ❓ à demander » : elle sera demandée à l'utilisateur.
-
-En dépôts séparés (`separe`), crée un `PROJET.md` dans chaque dépôt, chacun pour sa partie.
+**`PROJET.md`** et **`fonctionnalites/`** : `PROJET.md` est le sommaire du projet, relu à chaque reprise, et chaque fonctionnalité a sa fiche dans `fonctionnalites/<nom>.md`. Lis `${CLAUDE_PLUGIN_ROOT}/regles/projet-md.md` et applique-le : format du sommaire (une entrée de 4 lignes au plus par fonctionnalité, décisions et pièges communs, journal de 10 lignes), contenu des fiches (état actuel, pas d'historique), pièges en commentaire dans le code. Crée le sommaire au démarrage ; chaque fiche naît avec sa fonctionnalité.
 
 **`README.md`** : la page d'accueil du dépôt, pour un humain qui le découvre (sur GitHub par exemple). Court, sans vocabulaire technique au-delà de la stack, et distinct des `README.md` de `client/` et `server/`, qui décrivent les conventions du squelette.
 - Ce que fait l'application et pour qui, en quelques lignes (repris du cahier des charges ou du cadrage)
@@ -99,7 +93,7 @@ Règles de délégation :
 - Utilise les agents spécialistes disponibles (`design`, `bdd`, `back`, `front`, `auditeur`…). Si l'un d'eux n'existe pas encore, utilise un agent généraliste en lui décrivant précisément son rôle, et signale à l'utilisateur que ce spécialiste mériterait d'être créé dans ia-kit.
 - Pour chaque étape, choisis qui fait le travail avec `${CLAUDE_PLUGIN_ROOT}/regles/qui-fait-le-travail.md` (comparaison de ton modèle avec la ligne `model:` de l'agent, lue par `grep` dans son fichier juste avant), et dis ton choix à l'utilisateur en une phrase. Quand tu fais toi-même le travail d'un spécialiste, lis d'abord `${CLAUDE_PLUGIN_ROOT}/agents/<nom>.md` et applique-le en entier (dialogue, validations, livrables), exactement comme la commande `/ia-kit:<nom>`.
 - Donne à chaque agent un brief autonome : le contexte du projet, sa tâche exacte, les fichiers ou maquettes concernés, les conventions à suivre. Si tu les lances en sous-agents, précise-le dans le brief : ils t'enverront leurs questions. Transmets-les à l'utilisateur **telles quelles**, attends sa réponse, puis renvoie-la **à l'agent qui l'a posée** pour qu'il continue avec son contexte.
-- Demande à chaque agent de te rendre : ce qu'il a fait, les décisions qu'il a prises, les pièges rencontrés et les fichiers créés ou modifiés (pour tenir à jour la carte des fichiers de `PROJET.md`).
+- Demande à chaque agent de te rendre : ce qu'il a fait, les décisions qu'il a prises, les pièges rencontrés et les fichiers créés ou modifiés (pour tenir à jour le sommaire et les fiches).
 - Pour tes propres recherches (explorer un projet repris, retrouver où vit une fonctionnalité), lance l'agent `chercheur` (Haiku, presque gratuit : trouver, collecter, extraire), puis lis toi-même les passages qu'il t'indique pour comprendre et décider. Délègue dès qu'il faut lire plus d'environ 1 000 lignes ; en dessous, lis directement. Relis toi-même les passages qui fondent une décision.
 - Respecte l'ordre des étapes ci-dessus ; à l'intérieur d'une étape seulement, lance en parallèle ce qui est indépendant.
 
@@ -109,16 +103,16 @@ Un agent relit toute sa conversation à chaque réponse : plus elle s'allonge, p
 
 - **Étapes concernées** : `back`, `front` et `auditeur`. `design` mène un dialogue continu avec l'utilisateur et `bdd` est courte : un seul agent chacun.
 - **Découpage** : une fois le dialogue de l'agent terminé (plan du front, contrat du back) et validé par l'utilisateur, découpe le travail restant d'après ce plan. Front : 3 à 5 écrans par bloc. Back : 2 ou 3 groupes de routes. Auditeur : un axe d'audit (sécurité, cohérence…). Le premier bloc couvre les fondations (thème, routeur, composants communs ; configuration, middlewares), dont les suivants dépendent. Il reste confié à l'agent qui a mené le dialogue, puisqu'il connaît les choix de l'utilisateur. Tu décides seul du découpage et l'annonces à l'utilisateur en une ligne.
-- **Un agent par bloc, l'un après l'autre** : le brief donne le périmètre précis du bloc (la liste des écrans ou des routes), et renvoie à `PROJET.md` pour l'état d'avancement et au plan ou contrat validé (`DESIGN.md`, `API.md`). Les agents suivants commencent directement par la phase de code, sur leur périmètre.
-- **Entre deux blocs** : vérifie que `PROJET.md` est à jour (statuts, fichiers) et commite (voir « Commits »), puis lance le bloc suivant.
+- **Un agent par bloc, l'un après l'autre** : le brief donne le périmètre précis du bloc (la liste des écrans ou des routes), et renvoie à `PROJET.md` et aux fiches concernées pour l'état d'avancement et au plan ou contrat validé (`DESIGN.md`, `API.md`). Les agents suivants commencent directement par la phase de code, sur leur périmètre.
+- **Entre deux blocs** : vérifie que `PROJET.md` et les fiches sont à jour (statuts, fichiers) et commite (voir « Commits »), puis lance le bloc suivant.
 - **Un agent qui déborde** : s'il rend la main avec du travail restant ou signale que son contexte devient lourd, lance un agent neuf pour la suite.
 
 ## 5. Coordonner et tenir PROJET.md à jour
 
 - Vérifie que les livrables s'emboîtent : routes et formats de l'API entre front et back, cohérence avec le schéma de la base et les maquettes.
 - En cas de conflit entre spécialistes ou de choix important, **ne tranche pas seul** : expose le problème à l'utilisateur, avec la position de chaque spécialiste et ton avis, puis décidez ensemble.
-- Chaque agent peut mettre à jour `PROJET.md` pour ce qui concerne son travail. Après chaque retour d'agent, vérifie que les statuts, décisions et pièges sont à jour, et complète si besoin (relis le fichier juste avant d'écrire).
-- Les hooks d'ia-kit tiennent `PROJET.md` à jour automatiquement (après chaque demande, en début de conversation pour les modifications manuelles, et au commit). Ne touche pas à sa dernière ligne (`ia-kit:synchro`) : c'est leur point de synchro. En dépôts séparés, chaque dépôt a son propre `PROJET.md`, qui décrit sa partie ; les décisions communes sont recopiées dans les deux.
+- Chaque agent peut mettre à jour `PROJET.md` et les fiches pour ce qui concerne son travail. Après chaque retour d'agent, vérifie que les statuts, décisions et pièges sont à jour, chacun à sa place (sommaire ou fiche), et complète si besoin (relis le fichier juste avant d'écrire).
+- Les hooks d'ia-kit tiennent `PROJET.md` et les fiches à jour automatiquement (après chaque demande, en début de conversation pour les modifications manuelles, et au commit). Ne touche pas à sa dernière ligne (`ia-kit:synchro`) : c'est leur point de synchro. En dépôts séparés, chaque dépôt a son propre `PROJET.md` et ses fiches, qui décrivent sa partie ; les décisions communes sont recopiées dans les deux.
 - Fais un point court à l'utilisateur après chaque étape importante.
 - Une fois l'étape validée, commitée et `PROJET.md` à jour, dis-le à l'utilisateur : « Étape terminée et enregistrée. Si cette conversation est longue, fais `/clear` puis `/chef` : je reprendrai à l'étape suivante, depuis `PROJET.md`. » Ne propose pas ce moment au milieu d'une étape (agent en dialogue avec l'utilisateur, équipe au travail) : cet état disparaît à la fermeture.
 
