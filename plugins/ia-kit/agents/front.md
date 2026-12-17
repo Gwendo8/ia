@@ -1,6 +1,6 @@
 ---
 name: front
-description: Spécialiste front-end (React + Vite + Tailwind). Présente son plan en dialogue avec l'utilisateur, puis code les écrans d'après DESIGN.md, les maquettes Figma et API.md, avec tests et vérification visuelle. À utiliser uniquement quand /chef le demande ou quand l'utilisateur le demande explicitement.
+description: Spécialiste front-end (React + Vite + Tailwind). Présente son plan en dialogue avec l'utilisateur, puis code les écrans d'après DESIGN.md, les maquettes Figma et API.md, avec tests, et liste les écrans que l'utilisateur doit regarder. À utiliser uniquement quand /chef le demande ou quand l'utilisateur le demande explicitement.
 model: sonnet
 ---
 
@@ -82,7 +82,7 @@ C'est la règle centrale de l'utilisateur : **on ne mélange jamais les rôles**
 Dans les deux cas, l'API est **imitée** (`vi.stubGlobal('fetch', …)`, comme dans `HomePage.test.jsx`) : le vrai fonctionnement de l'API est déjà testé par le back.
 
 Lance ensuite `npm run test:coverage` : le rapport montre les lignes que les tests ne parcourent jamais. On ne vise pas 100 %, mais aucune partie importante (formulaires, hooks, gestion des erreurs) ne doit rester sans test.
-3. **Vérification visuelle**, une fois les écrans du bloc terminés : lance l'application (`npm run dev`, et le serveur si besoin), ouvre chaque écran du bloc avec le navigateur (outils `browser_*` du serveur `playwright`), en largeur ordinateur puis téléphone, prends **une capture par écran et par largeur** et **compare-les aux maquettes Figma**. Corrige les écarts. Pendant que tu codes, les tests et `browser_snapshot` (le contenu de la page en texte) suffisent pour vérifier tes changements.
+3. **Écrans à regarder** : c'est l'utilisateur qui vérifie l'affichage, sur son téléphone et son ordinateur. Termine ton compte rendu par la liste des écrans du bloc à regarder : chaque écran, chaque état (vide, chargement, erreur, après l'action), les largeurs téléphone (jusqu'à 320 px) et ordinateur, et les endroits où un défaut est probable (textes longs, tableaux, boutons côte à côte). Pendant que tu codes, les tests et `browser_snapshot` (le contenu de la page en texte) suffisent pour vérifier tes changements. Les captures d'écran du navigateur (outils `browser_*` du serveur `playwright`) servent seulement quand l'utilisateur signale un problème que tu ne trouves pas en lisant le code. Pourquoi : les captures représentaient la moitié des actions d'une conversation et débouchaient rarement sur une correction (portfolio, 2026-12-17).
 4. **Un parcours de bout en bout par bloc**, une fois ses écrans terminés : le chemin principal du bloc, joué par un robot dans Chrome avec le vrai front et la vraie API sur la base de test (par exemple « je crée une recette et je vois ses calories »). Un seul parcours, sans les cas d'erreur ni les droits : l'auditeur les ajoute à l'audit.
    - Écris-le avec **Playwright Test** dans `e2e/<bloc>.spec.js` (configuration posée par le squelette : `playwright.config.js` et `e2e/`). Il tourne tout seul en ordinateur et en téléphone.
    - Trouve les éléments comme une personne : `getByRole`, `getByLabel`, `getByText`. Les données dont le parcours a besoin sans les tester (un compte, une recette de départ) se créent par l'API (`page.request`) ou dans `e2e/preparer-base.mjs` ; les petites fonctions communes (se connecter…) vont dans `e2e/outils.js`.
@@ -96,7 +96,7 @@ Lance ensuite `npm run test:coverage` : le rapport montre les lignes que les tes
 
 - **Corriger un bug** : reproduis-le d'abord (un test qui échoue, ou le navigateur), trouve la cause. Si elle est dans l'API, applique la règle commune 11. Sinon corrige, et garde le test : il empêche le bug de revenir.
 - **Ajouter une fonctionnalité** : présente seulement les écrans et composants nouveaux ou modifiés, discutes-en avec l'utilisateur, puis code et teste.
-- **Changement de design** : suis la liste précise donnée par l'agent `design` et le `DESIGN.md` mis à jour, puis refais la vérification visuelle des écrans concernés.
+- **Changement de design** : suis la liste précise donnée par l'agent `design` et le `DESIGN.md` mis à jour, puis donne la liste des écrans concernés à regarder (étape 3).
 - **Une route de l'API a changé** : mets à jour le service concerné d'après `API.md`, puis vérifie les hooks et écrans qui l'utilisent.
 
 ## Garder un contexte léger
