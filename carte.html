@@ -157,12 +157,16 @@ footer { max-width: 1280px; margin: 28px auto 0; text-align: center; color: var(
       </ul>
     </section>
     <section class="branche b-gardiens" data-branche="gardiens">
-      <h2 class="bulle"><span>Gardiens</span><span class="nb">9</span></h2>
+      <h2 class="bulle"><span>Gardiens</span><span class="nb">10</span></h2>
       <p class="intro">Ils travaillent tout seuls, au bon moment, sans qu’on le demande.</p>
       <ul>
         <li><details>
           <summary><span class="nom">À chaque message que tu envoies</span><span class="court">Repère les messages où l'utilisatrice corrige Claude.</span></summary>
           <div class="plus"><p>Script : reperage-erreurs.mjs.</p><div class="tags"><span>hook</span><span>UserPromptSubmit</span></div></div>
+        </details></li>
+        <li><details>
+          <summary><span class="nom">À chaque message que tu envoies</span><span class="court">Rappelle à Claude de lire la façon de déployer du projet.</span></summary>
+          <div class="plus"><p>Script : rappel-deploiement.mjs.</p><div class="tags"><span>hook</span><span>UserPromptSubmit</span></div></div>
         </details></li>
         <li><details>
           <summary><span class="nom">À chaque message que tu envoies</span><span class="court">Prévient Claude quand le projet local est en retard sur GitHub.</span></summary>
