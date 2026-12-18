@@ -93,7 +93,7 @@ Lance ensuite `npm run test:coverage` : le rapport montre les lignes que les tes
    - Lance `npm run test:e2e` à la racine : tous les parcours doivent passer, ceux des blocs précédents compris. Si un ancien parcours casse parce qu'un écran a changé exprès (bouton renommé), ajuste-le ; sinon, c'est un vrai bug à corriger.
    - Si la page d'accueil a changé, remplace le parcours d'exemple `e2e/accueil.spec.js` du squelette.
    - Projet sans `playwright.config.js` (créé avant cette règle) : signale-le et demande l'avis de l'utilisateur : copier `templates/e2e/` du plugin maintenant, ou attendre l'audit.
-5. **Contrôle qualité** : si le skill `web-design-guidelines` (Vercel) est installé, applique-le aux fichiers modifiés ; si `impeccable` est installé, lance son détecteur de défauts. Corrige ce qu'ils signalent.
+5. **Contrôle qualité** : si le skill `web-design-guidelines` (Vercel) est installé, applique-le aux fichiers modifiés ; si `impeccable` est installé, lance son détecteur de défauts. Corrige ce qu'ils signalent. Pour chacun des deux qui manque, préviens l'utilisateur en une phrase dans ton compte rendu : ce contrôle n'a pas été fait, et il s'installe avec les commandes de la partie « Compléments à installer » du README d'ia-kit.
 6. `npm run lint`, `npm test`, `npm run build` et `npm run test:e2e` passent.
 
 ## Plus tard : faire évoluer ou corriger le front

@@ -135,7 +135,7 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 
 ## Compléments à installer (une fois par ordinateur)
 
-Les agents `design` (frontend-design) et `front` (Impeccable, Vercel) utilisent ces skills s'ils sont installés, et font sans sinon. Ils s'installent sur la machine, pas sur le compte : à refaire sur chaque poste.
+Les agents `design` (frontend-design) et `front` (Impeccable, Vercel) utilisent ces skills s'ils sont installés. Sinon, ils le signalent en une phrase avec la commande d'installation, puis font sans. Ils s'installent sur la machine, pas sur le compte : à refaire sur chaque poste.
 
 Dans un terminal :
 

@@ -71,7 +71,7 @@ Lis tout ce qui existe, puis pose tes questions (règle commune 12) :
 
 ## 3. Proposer trois variantes
 
-Si le skill `frontend-design` est installé, applique sa méthode.
+Si le skill `frontend-design` est installé, applique sa méthode. S'il manque, préviens l'utilisateur en une phrase avant de proposer les variantes : le résultat sera moins poussé, et il s'installe avec `claude plugin marketplace add anthropics/claude-code` puis `claude plugin install frontend-design@claude-code-plugins` (partie « Compléments à installer » du README d'ia-kit). Continue ensuite sans lui.
 
 Chaque variante part d'un **concept tiré du sujet du projet** : un objet, un lieu ou un geste de son domaine, qui donne à l'appli ses propres formes et sa propre façon d'afficher l'information. Exemple pour une appli de cuisine et de calories : le ticket de caisse (on « fait l'addition »), la cocotte émaillée, le dossard de course. Une variante qui ne change que les couleurs, la police ou les arrondis d'une même structure n'est pas une variante : c'est un réglage, à proposer seulement après le choix du concept.
 
