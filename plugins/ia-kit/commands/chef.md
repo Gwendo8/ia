@@ -75,6 +75,8 @@ Crée ensuite trois fichiers à la racine du projet :
 - Démarrage : prérequis (Node, PostgreSQL), installation, variables d'environnement à copier depuis `.env.example`, commandes pour lancer la base, le back et le front
 - Un renvoi vers `CAHIER-DES-CHARGES.md` (le besoin) et `PROJET.md` (l'état du projet)
 
+Il contient seulement ce qui reste vrai dans le temps : pour les tests, la commande qui les lance, sans leur nombre (un compte de tests, de pages ou de fichiers vieillit sans que personne pense à le corriger).
+
 En dépôts séparés, chaque dépôt a son `README.md`, qui renvoie vers l'autre dépôt.
 
 Fais ensuite le **premier commit** (squelettes, `CLAUDE.md`, `PROJET.md`, `README.md`, `CAHIER-DES-CHARGES.md`) : voir « Commits » plus bas.

@@ -83,7 +83,7 @@ ecrire_marque() {
   rm -f "$TMP"
 }
 
-CONSIGNE="Mets à jour la documentation (relis chaque fichier juste avant d'écrire). Fiche de chaque fonctionnalité concernée (fonctionnalites/<nom>.md ; crée-la pour une nouvelle fonctionnalité) : ses fichiers, son fonctionnement, ses décisions et pièges propres, en décrivant l'état actuel (réécris la phrase qui change au lieu d'en ajouter une datée). PROJET.md, le sommaire : l'entrée de la fonctionnalité (4 lignes au plus : titre, statut en une phrase, fichiers principaux, lien vers la fiche) si son statut ou ses fichiers principaux changent, et une ligne datée d'une phrase dans le journal (au-delà de 10 lignes, déplace les plus anciennes à la fin de JOURNAL.md). Ne touche pas à la dernière ligne de PROJET.md ($ETIQUETTE)."
+CONSIGNE="Mets à jour la documentation (relis chaque fichier juste avant d'écrire). Fiche de chaque fonctionnalité concernée (fonctionnalites/<nom>.md ; crée-la pour une nouvelle fonctionnalité) : ses fichiers, son fonctionnement, ses décisions et pièges propres, en décrivant l'état actuel (réécris la phrase qui change au lieu d'en ajouter une datée). Les README de client/ et server/ gardent seulement les conventions communes. PROJET.md, le sommaire : l'entrée de la fonctionnalité (4 lignes au plus : titre, statut en une phrase, fichiers principaux, lien vers la fiche) si son statut ou ses fichiers principaux changent, et une ligne datée d'une phrase dans le journal (au-delà de 10 lignes, déplace les plus anciennes à la fin de JOURNAL.md). Ne touche pas à la dernière ligne de PROJET.md ($ETIQUETTE)."
 
 lire_marque
 if [ -z "$ANCIEN" ]; then

@@ -31,6 +31,7 @@ Version courte de cette règle, à modifier en même temps : règle commune 3 de
 
 - **Fonctionnalité existante** : le détail va dans sa fiche ; le sommaire change seulement si le statut ou les fichiers principaux changent.
 - **Nouvelle fonctionnalité** : crée sa fiche, puis son entrée dans le sommaire avec le lien.
+- **Les `README.md` de `client/` et `server/`** gardent seulement les conventions communes à tout le code (lancer, scripts, organisation des dossiers, règles) : le fonctionnement d'une fonctionnalité, ses composants et ses pièges vont dans sa fiche. Pourquoi : sur Platine, le README du client avait grossi d'une partie par fonctionnalité, en double avec les fiches (2026-12-20).
 - Relis le fichier juste avant d'écrire et touche seulement à ce qui concerne ton travail.
 - Une raison inconnue s'écrit « ❓ à demander » : elle sera demandée à l'utilisateur.
 - En dépôts séparés, chaque dépôt a son `PROJET.md` et son dossier `fonctionnalites/`, chacun pour sa partie.
