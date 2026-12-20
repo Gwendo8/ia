@@ -1,7 +1,8 @@
 #!/bin/sh
 # Garde PROJET.md (le sommaire) et les fiches de fonctionnalites/ à jour (hooks ia-kit).
 # Un seul script, trois moments :
-#   debut  : début de conversation (hook SessionStart du plugin) → signale à Claude ce qui a changé
+#   debut  : début de conversation (hook SessionStart du plugin) → remet à jour les copies de .husky/
+#            du projet depuis le modèle du plugin, puis signale à Claude ce qui a changé
 #            depuis la dernière mise à jour de PROJET.md (modifications faites à la main).
 #   fin    : fin de chaque demande (hook Stop du plugin) → si du code a changé sans que PROJET.md
 #            suive, empêche Claude de s'arrêter et lui demande la mise à jour (une seule fois).
@@ -21,16 +22,46 @@ MODE=$1
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 RACINE=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$RACINE" || exit 0
+
+# Début de conversation : remet à jour les copies de .husky/ posées par les squelettes, à partir du
+# modèle du plugin (le dossier de ce script, lancé depuis le plugin par le hook SessionStart).
+# Seulement dans un projet qui a déjà .husky/projet-sync.sh (projet ia-kit). Comparaison sans les
+# retours chariot (\r) : une copie qui ne diffère que par ses fins de ligne (Windows) n'est pas recopiée.
+if [ "$MODE" = "debut" ] && [ -f .husky/projet-sync.sh ]; then
+  MODELE=$(cd "$(dirname "$0")" 2>/dev/null && pwd)
+  empreinte() { tr -d '\r' < "$1" | cksum; }
+  if [ -n "$MODELE" ] && [ "$MODELE" != "$RACINE/.husky" ]; then
+    RECOPIES=""
+    for SOURCE in "$MODELE"/*; do
+      [ -f "$SOURCE" ] || continue
+      NOM=$(basename "$SOURCE")
+      CIBLE=".husky/$NOM"
+      if [ -f "$CIBLE" ]; then
+        [ "$(empreinte "$SOURCE")" = "$(empreinte "$CIBLE")" ] && continue
+        cat "$SOURCE" > "$CIBLE" || continue # cat garde les droits du fichier existant
+      else
+        cp "$SOURCE" "$CIBLE" || continue
+      fi
+      RECOPIES="$RECOPIES $CIBLE"
+    done
+    if [ -n "$RECOPIES" ]; then
+      echo "ia-kit : fichiers de .husky/ remis à jour depuis le modèle du plugin :$RECOPIES"
+      echo "Dans ta première réponse, préviens l'utilisateur en une phrase : ces fichiers sont à commiter (git diff .husky pour voir le changement, et le revoir si l'un d'eux avait été retouché exprès dans ce projet)."
+    fi
+  fi
+fi
+
 [ -f PROJET.md ] || exit 0
 
 ETIQUETTE='ia-kit:synchro'
 VIDE=4b825dc642cb6eb9a060e54bf8d69288fbee4904 # arbre git vide
 
-# Fichiers sans intérêt pour la carte : la documentation elle-même et les verrous
-# (node_modules, dist et .env sont déjà ignorés par .gitignore).
+# Fichiers sans intérêt pour la carte : la documentation elle-même, les verrous et .husky/
+# (copie du modèle du plugin, remise à jour en début de conversation ; node_modules, dist et .env
+# sont déjà ignorés par .gitignore).
 diff_projet() {
   git diff --name-status "$1" "$2" -- . \
-    ':(exclude)PROJET.md' ':(exclude)JOURNAL.md' ':(exclude)fonctionnalites' \
+    ':(exclude)PROJET.md' ':(exclude)JOURNAL.md' ':(exclude)fonctionnalites' ':(exclude).husky' \
     ':(exclude,glob)**/package-lock.json' ':(exclude,glob)**/*.lock'
 }
 
