@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Surveille la taille du contexte : celui des agents back, front et auditeur (hook PostToolUse) et celui de la conversation principale (hook UserPromptSubmit).
+// Surveille la taille du contexte : celui des agents back, front et auditeur, et developpeur, artiste et testeur de jeu-kit (hook PostToolUse) et celui de la conversation principale (hook UserPromptSubmit).
 // Claude relit tout son contexte à chaque réponse : au-delà du seuil, chaque réponse
 // coûte cher en quota. L'agent finit alors sa fonctionnalité et rend la main au chef ;
 // dans la conversation principale, Claude prévient l'utilisateur qu'il vaut mieux en
@@ -16,7 +16,8 @@ const RAPPEL_CONVERSATION_TOUS_LES = 20
 // Repli si le fichier de l'agent est illisible : on compte les appels d'outils.
 const SEUIL_APPELS = Number(process.env.IA_KIT_SEUIL_APPELS) || 50
 const RAPPEL_TOUS_LES = 10
-const AGENTS_SURVEILLES = ['back', 'front', 'auditeur']
+const AGENTS_WEB = ['back', 'front', 'auditeur']
+const AGENTS_JEU = ['developpeur', 'artiste', 'testeur'] // plugin jeu-kit
 const OCTETS_LUS = 4 * 1024 * 1024
 
 // Taille du contexte à la dernière réponse de l'agent : entrée + cache lu + cache écrit.
@@ -89,7 +90,7 @@ function main() {
   }
   if (!agentId || !agentType || !transcript) return // session principale : surveillée à chaque message, plus haut
   const nom = agentType.split(':').pop()
-  if (!AGENTS_SURVEILLES.includes(nom)) return
+  if (!AGENTS_WEB.includes(nom) && !AGENTS_JEU.includes(nom)) return
 
   const fichierEtat = join(dossier, `${agentId}.json`)
   const etat = lireEtat(fichierEtat)
@@ -104,9 +105,11 @@ function main() {
   if (depasse && rappelDu) {
     etat.dernierRappel = etat.appels
     const mesure = contexte === null ? `${etat.appels} appels d'outils` : `${Math.round(contexte / 1000)} 000 tokens de contexte`
+    // Un jeu suit parfois son avancement ailleurs que dans PROJET.md : on ne l'impose pas.
+    const suivi = AGENTS_JEU.includes(nom) ? 'les fichiers de suivi du projet' : 'PROJET.md et sa fiche'
     const message =
       `Ton contexte est devenu lourd (${mesure}) : chaque réponse relit tout et consomme beaucoup de quota. ` +
-      `Ne commence pas de nouvelle fonctionnalité. Termine celle en cours, mets à jour PROJET.md et sa fiche, puis rends ton compte rendu ` +
+      `Ne commence pas de nouvelle fonctionnalité. Termine celle en cours, mets à jour ${suivi}, puis rends ton compte rendu ` +
       `en indiquant ce qui reste à faire : le chef lancera un agent neuf pour la suite.`
     process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: message } }))
   }

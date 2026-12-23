@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 // Garde-fou « même modèle » (hook PreToolUse sur l'outil Agent).
-// Règle (regles/qui-fait-le-travail.md) : un agent spécialiste ia-kit qui tourne sur le même modèle
+// Règle (regles/qui-fait-le-travail.md) : un agent spécialiste ia-kit ou jeu-kit qui tourne sur le même modèle
 // que la conversation repart de zéro et relit tout, pour le même résultat. Mieux vaut faire le travail
-// soi-même. Avant chaque lancement d'un agent ia-kit, le hook compare les deux modèles ; s'ils sont
+// soi-même. Avant chaque lancement d'un de ces agents, le hook compare les deux modèles ; s'ils sont
 // de la même famille, il demande à l'utilisatrice de confirmer (fenêtre d'autorisation).
 // Agent moins cher ou plus cher : rien (pour un agent plus cher, la règle laisse juger).
 // En cas de doute (modèle introuvable ou inconnu) ou d'erreur, il se tait : il ne bloque jamais à tort.
-import { closeSync, existsSync, openSync, readFileSync, readSync, statSync } from 'node:fs'
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const DOSSIER_AGENTS = join(dirname(fileURLToPath(import.meta.url)), '..', 'agents')
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OCTETS_LUS = 2 * 1024 * 1024
 
 // Famille d'un modèle, du moins cher au plus cher. null si on ne reconnaît pas le nom.
@@ -48,10 +48,21 @@ function modeleDeLaConversation(chemins) {
   return null
 }
 
+// Dossiers où chercher les agents de jeu-kit : à côté d'ia-kit (plugin lu dans le dépôt), ou dans le
+// cache de Claude Code (plugin installé depuis GitHub : <cache>/jeu-kit/<version>/agents, la plus récente d'abord).
+function dossiersJeuKit() {
+  const cache = join(RACINE, '..', '..', 'jeu-kit')
+  const versions = existsSync(cache)
+    ? readdirSync(cache).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))
+    : []
+  return [join(RACINE, '..', 'jeu-kit', 'agents'), ...versions.map((v) => join(cache, v, 'agents'))]
+}
+
 // Modèle déclaré dans le fichier de l'agent (ligne `model:` de l'en-tête).
-function modeleDeLAgent(nom) {
-  const chemin = join(DOSSIER_AGENTS, `${nom}.md`)
-  if (!existsSync(chemin)) return null
+function modeleDeLAgent(plugin, nom) {
+  const dossiers = plugin === 'jeu-kit' ? dossiersJeuKit() : [join(RACINE, 'agents')]
+  const chemin = dossiers.map((d) => join(d, `${nom}.md`)).find((c) => existsSync(c))
+  if (!chemin) return null
   const entete = readFileSync(chemin, 'utf8').split('\n---')[0]
   return entete.match(/^model:\s*(\S+)/m)?.[1] ?? 'inherit'
 }
@@ -59,8 +70,9 @@ function modeleDeLAgent(nom) {
 function main() {
   const entree = JSON.parse(readFileSync(0, 'utf8'))
   const type = entree.tool_input?.subagent_type ?? ''
-  if (!type.startsWith('ia-kit:')) return
-  const nom = type.slice('ia-kit:'.length)
+  const plugin = ['ia-kit', 'jeu-kit'].find((p) => type.startsWith(`${p}:`))
+  if (!plugin) return
+  const nom = type.slice(plugin.length + 1)
 
   const transcript = entree.transcript_path
   const chemins = entree.agent_id
@@ -68,7 +80,7 @@ function main() {
     : [transcript]
   const conversation = modeleDeLaConversation(chemins)
 
-  const declare = entree.tool_input?.model || modeleDeLAgent(nom)
+  const declare = entree.tool_input?.model || modeleDeLAgent(plugin, nom)
   if (!declare) return
   const agent = declare === 'inherit' ? conversation : declare
 
