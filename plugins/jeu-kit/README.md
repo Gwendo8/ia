@@ -2,17 +2,36 @@
 
 Une équipe d'agents pour créer des jeux vidéo, sur le modèle d'ia-kit.
 
-| Commande | Rôle | Modèle de l'agent |
-|---|---|---|
-| `/jeu-kit:chef-jeu` | cadre le jeu, puis dirige l'équipe | celui de la conversation |
-| `/jeu-kit:game-designer` | règles et équilibre, `GAMEPLAY.md` | opus |
-| `/jeu-kit:developpeur` | code du jeu et essais automatiques | sonnet |
-| `/jeu-kit:artiste` | modèles 3D, images, menus, sons | opus |
-| `/jeu-kit:testeur` | bugs et contrôle général, `AUDIT.md` | opus |
-| `/jeu-kit:juriste` | licences, marques, crédits, `CREDITS.md` | sonnet |
+## Contenu
+
+Chaque agent a une commande du même nom : les deux suivent le même texte, seule la façon de travailler change (voir « Commande ou agent ? » sous le tableau).
+
+| Élément | Type | À quoi ça sert |
+| --- | --- | --- |
+| `/chef-jeu` | commande | Chef de projet : cadre un nouveau jeu ou reprend un jeu en cours, puis dirige les agents spécialistes. Fait les commits, jamais les agents. C'est la seule commande sans agent. |
+| `/game-designer` | commande | Lance le game designer directement dans la conversation. |
+| `/developpeur` | commande | Lance le développeur directement dans la conversation. |
+| `/artiste` | commande | Lance l'artiste directement dans la conversation. |
+| `/testeur` | commande | Lance le testeur directement dans la conversation. |
+| `/juriste` | commande | Lance le contrôle des droits directement dans la conversation. |
+| `game-designer` | agent | Définit avec toi les règles, l'équilibre et ce qui rend le jeu amusant. Écrit `GAMEPLAY.md`. Tourne sur Opus. |
+| `developpeur` | agent | Code le jeu (Godot par défaut), branche les modèles et les sons, écrit un essai automatique par fonctionnalité. Tourne sur Sonnet. |
+| `artiste` | agent | Crée les modèles 3D, images, menus et sons, à part : un premier modèle, puis des variantes à choisir. Écrit `STYLE.md`. Tourne sur Opus. |
+| `testeur` | agent | Cherche les bugs, vérifie chaque problème et écrit `AUDIT.md`. Ne corrige pas. Tourne sur Opus. |
+| `juriste` | agent | Contrôle les licences, les marques et les crédits. Tient `CREDITS.md` à jour. Tourne sur Sonnet. |
+
+**Commande ou agent ?** La commande (`/jeu-kit:artiste`) fait travailler la conversation en cours, en dialogue direct avec toi. L'agent (`artiste`) est appelé par `/jeu-kit:chef-jeu`, travaille dans son coin, puis lui rend compte. C'est le même fichier d'instructions dans les deux cas.
+
+**Quel modèle ?** Le modèle indiqué est celui de l'agent. Une commande garde le modèle de ta conversation.
 
 **Nouveau jeu** : `/jeu-kit:chef-jeu` suivi de ton idée. **Jeu en cours** : ouvre son dossier et lance `/jeu-kit:chef-jeu`, il reprend où tu en es.
 
-Fonctionne seul. Il utilise en plus, s'ils sont là : l'agent `chercheur` et les hooks d'ia-kit, et les skills `nouveau-jeu`, `visuels-de-jeu` et `jeu-publiable`.
-
 Le bloc « Règles communes » est identique dans les cinq agents : le modifier partout à la fois.
+
+## Ce que jeu-kit utilise en plus
+
+Tout est facultatif : jeu-kit fonctionne seul, et s'en sert quand c'est installé.
+
+- **D'ia-kit, l'agent `chercheur`** : il fait les recherches larges, sur Haiku, pour économiser le quota.
+- **D'ia-kit, les hooks** : ils tournent aussi pendant un jeu. Par exemple, `surveillance-contexte` prévient `developpeur`, `artiste` et `testeur` quand leur contexte devient trop lourd, `meme-modele` te demande confirmation avant un agent qui tourne sur le modèle de la conversation, et `projet-sync` tient `PROJET.md` à jour si le jeu a ce fichier.
+- **De ton compte Claude, trois skills** : `nouveau-jeu` (questions de départ, pour `chef-jeu`), `visuels-de-jeu` (méthode des visuels, pour `artiste`) et `jeu-publiable` (liste des contrôles, pour `juriste`).

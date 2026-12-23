@@ -144,21 +144,38 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 
 ### Contenu de jeu-kit (jeux vidéo)
 
-| Élément | Type | Modèle | À quoi ça sert |
-| --- | --- | --- | --- |
-| **chef-jeu** | commande | celui de la conversation | Cadre un nouveau jeu ou reprend un jeu en cours, puis dirige l'équipe. Fait les commits, jamais les agents. |
-| **game-designer** | agent et commande | Opus | Règles, équilibre et ce qui rend le jeu amusant. Écrit `GAMEPLAY.md`. |
-| **developpeur** | agent et commande | Sonnet | Code le jeu (Godot par défaut), branche les modèles et les sons, écrit un essai automatique par fonctionnalité. |
-| **artiste** | agent et commande | Opus | Modèles 3D, images, menus et sons, créés à part : un premier modèle, puis des variantes à choisir. Écrit `STYLE.md`. |
-| **testeur** | agent et commande | Opus | Cherche les bugs, vérifie chaque problème et écrit `AUDIT.md`. Ne corrige pas. |
-| **juriste** | agent et commande | Sonnet | Licences, marques et crédits. Tient `CREDITS.md` à jour. |
-<!-- fin du tableau jeu-kit -->
+Chaque agent a une commande du même nom : les deux suivent le même texte, seule la façon de travailler change (voir « Commande ou agent ? » sous le tableau).
+
+| Élément | Type | À quoi ça sert |
+| --- | --- | --- |
+| **/chef-jeu** | commande | Chef de projet : cadre un nouveau jeu ou reprend un jeu en cours, puis dirige les agents spécialistes. Fait les commits, jamais les agents. C'est la seule commande sans agent. |
+| **/game-designer** | commande | Lance le game designer directement dans la conversation. |
+| **/developpeur** | commande | Lance le développeur directement dans la conversation. |
+| **/artiste** | commande | Lance l'artiste directement dans la conversation. |
+| **/testeur** | commande | Lance le testeur directement dans la conversation. |
+| **/juriste** | commande | Lance le contrôle des droits directement dans la conversation. |
+| **game-designer** | agent | Définit avec toi les règles, l'équilibre et ce qui rend le jeu amusant. Écrit `GAMEPLAY.md`. Tourne sur Opus. |
+| **developpeur** | agent | Code le jeu (Godot par défaut), branche les modèles et les sons, écrit un essai automatique par fonctionnalité. Tourne sur Sonnet. |
+| **artiste** | agent | Crée les modèles 3D, images, menus et sons, à part : un premier modèle, puis des variantes à choisir. Écrit `STYLE.md`. Tourne sur Opus. |
+| **testeur** | agent | Cherche les bugs, vérifie chaque problème et écrit `AUDIT.md`. Ne corrige pas. Tourne sur Opus. |
+| **juriste** | agent | Contrôle les licences, les marques et les crédits. Tient `CREDITS.md` à jour. Tourne sur Sonnet. |
+
+**Commande ou agent ?** La commande (`/jeu-kit:artiste`) fait travailler la conversation en cours, en dialogue direct avec toi. L'agent (`artiste`) est appelé par `/jeu-kit:chef-jeu`, travaille dans son coin, puis lui rend compte. C'est le même fichier d'instructions dans les deux cas.
+
+**Quel modèle ?** Le modèle indiqué est celui de l'agent. Une commande garde le modèle de ta conversation.
 
 - **Nouveau jeu** : `/jeu-kit:chef-jeu <ton idée>`. **Jeu en cours** : ouvre son dossier et lance `/jeu-kit:chef-jeu`. **Petite modif** : appelle directement un spécialiste, par exemple `/jeu-kit:developpeur`, c'est plus léger pour le quota.
-- **Avec ia-kit** : jeu-kit fonctionne seul, mais profite de l'agent `chercheur` et des hooks d'ia-kit quand les deux sont installés. La mise à jour automatique de `PROJET.md` ne sert que si le jeu a ce fichier.
 - **Règles communes** : le bloc est identique dans les cinq agents de jeu-kit, et différent de celui d'ia-kit. Le modifier dans les cinq à la fois.
 - **Version** : `plugins/jeu-kit/.claude-plugin/plugin.json` a un numéro de version. L'augmenter à chaque modification, sinon les postes qui installent depuis GitHub ne reçoivent pas la mise à jour.
 - **Contrôles avant commit** : la carte montre jeu-kit, mais les contrôles du pre-commit ne couvrent que ia-kit. Pour jeu-kit, vérifier à la main ce tableau et les règles communes, puis lancer `claude plugin validate plugins/jeu-kit`.
+
+#### Ce que jeu-kit utilise en plus
+
+Tout est facultatif : jeu-kit fonctionne seul, et s'en sert quand c'est installé.
+
+- **D'ia-kit, l'agent `chercheur`** : il fait les recherches larges, sur Haiku, pour économiser le quota.
+- **D'ia-kit, les hooks** : ils tournent aussi pendant un jeu. Par exemple, `surveillance-contexte` prévient `developpeur`, `artiste` et `testeur` quand leur contexte devient trop lourd, `meme-modele` te demande confirmation avant un agent qui tourne sur le modèle de la conversation, et `projet-sync` tient `PROJET.md` à jour si le jeu a ce fichier.
+- **De ton compte Claude, trois skills** : `nouveau-jeu` (questions de départ, pour `chef-jeu`), `visuels-de-jeu` (méthode des visuels, pour `artiste`) et `jeu-publiable` (liste des contrôles, pour `juriste`).
 
 ## Compléments à installer (une fois par ordinateur)
 
