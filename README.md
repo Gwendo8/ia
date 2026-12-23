@@ -20,8 +20,10 @@ Dans un terminal :
 ```bash
 claude plugin marketplace add Gwendo8/ia
 claude plugin install ia-kit@gwendo8
-claude plugin install jeu-kit@gwendo8    # seulement pour créer des jeux
+claude plugin install jeu-kit@gwendo8    # en plus, pour créer des jeux
 ```
+
+**Pour les jeux, installe les deux plugins** : jeu-kit marche seul, mais sans ia-kit il perd le chercheur et les hooks (détail dans « Ce que jeu-kit utilise en plus »). Pour les applis web, ia-kit suffit.
 
 > ⚠️ `/plugin` ne marche pas dans l'extension VS Code : toujours passer par `claude plugin ...` dans un terminal.
 
@@ -171,7 +173,7 @@ Chaque agent a une commande du même nom : les deux suivent le même texte, seul
 
 #### Ce que jeu-kit utilise en plus
 
-Tout est facultatif : jeu-kit fonctionne seul, et s'en sert quand c'est installé.
+**ia-kit est recommandé** : jeu-kit marche seul, mais il n'est complet qu'avec ia-kit installé à côté. Les trois skills du compte Claude sont facultatifs.
 
 - **D'ia-kit, l'agent `chercheur`** : il fait les recherches larges, sur Haiku, pour économiser le quota.
 - **D'ia-kit, les hooks** : ils tournent aussi pendant un jeu. Par exemple, `surveillance-contexte` prévient `developpeur`, `artiste` et `testeur` quand leur contexte devient trop lourd, `meme-modele` te demande confirmation avant un agent qui tourne sur le modèle de la conversation, et `projet-sync` tient `PROJET.md` à jour si le jeu a ce fichier.

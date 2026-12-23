@@ -2,6 +2,16 @@
 
 Une équipe d'agents pour créer des jeux vidéo, sur le modèle d'ia-kit.
 
+## Installer
+
+**Pour les jeux, installe les deux plugins** : jeu-kit marche seul, mais sans ia-kit il perd le chercheur et les hooks (détail dans « Ce que jeu-kit utilise en plus »). Dans un terminal :
+
+```bash
+claude plugin marketplace add Gwendo8/ia
+claude plugin install ia-kit@gwendo8
+claude plugin install jeu-kit@gwendo8
+```
+
 ## Contenu
 
 Chaque agent a une commande du même nom : les deux suivent le même texte, seule la façon de travailler change (voir « Commande ou agent ? » sous le tableau).
@@ -30,7 +40,7 @@ Le bloc « Règles communes » est identique dans les cinq agents : le modifier 
 
 ## Ce que jeu-kit utilise en plus
 
-Tout est facultatif : jeu-kit fonctionne seul, et s'en sert quand c'est installé.
+**ia-kit est recommandé** : jeu-kit marche seul, mais il n'est complet qu'avec ia-kit installé à côté. Les trois skills du compte Claude sont facultatifs.
 
 - **D'ia-kit, l'agent `chercheur`** : il fait les recherches larges, sur Haiku, pour économiser le quota.
 - **D'ia-kit, les hooks** : ils tournent aussi pendant un jeu. Par exemple, `surveillance-contexte` prévient `developpeur`, `artiste` et `testeur` quand leur contexte devient trop lourd, `meme-modele` te demande confirmation avant un agent qui tourne sur le modèle de la conversation, et `projet-sync` tient `PROJET.md` à jour si le jeu a ce fichier.
