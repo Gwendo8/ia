@@ -138,6 +138,7 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 | Élément | Type | Modèle | À quoi ça sert |
 | --- | --- | --- | --- |
 | **chef-jeu** | commande | celui de la conversation | Cadre un nouveau jeu ou reprend un jeu en cours, puis dirige l'équipe. Fait les commits, jamais les agents. |
+| **game-designer** | agent et commande | Opus | Règles, équilibre et ce qui rend le jeu amusant. Écrit `GAMEPLAY.md`. |
 <!-- fin du tableau jeu-kit -->
 
 ## Compléments à installer (une fois par ordinateur)
