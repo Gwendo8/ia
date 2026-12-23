@@ -141,6 +141,7 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 | **game-designer** | agent et commande | Opus | Règles, équilibre et ce qui rend le jeu amusant. Écrit `GAMEPLAY.md`. |
 | **developpeur** | agent et commande | Sonnet | Code le jeu (Godot par défaut), branche les modèles et les sons, écrit un essai automatique par fonctionnalité. |
 | **artiste** | agent et commande | Opus | Modèles 3D, images, menus et sons, créés à part : un premier modèle, puis des variantes à choisir. Écrit `STYLE.md`. |
+| **testeur** | agent et commande | Opus | Cherche les bugs, vérifie chaque problème et écrit `AUDIT.md`. Ne corrige pas. |
 <!-- fin du tableau jeu-kit -->
 
 ## Compléments à installer (une fois par ordinateur)
