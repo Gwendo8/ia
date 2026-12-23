@@ -1,4 +1,4 @@
-// Vérifie que le tableau « Contenu du plugin » du README correspond aux éléments réels du plugin,
+// Vérifie que le tableau « Contenu d’ia-kit » du README correspond aux éléments réels du plugin,
 // dans les deux sens : chaque élément a sa ligne, chaque ligne correspond à un élément qui existe.
 // Lit les versions du commit en préparation (index git), pas les fichiers sur le disque.
 // Lancé par .githooks/pre-commit ; code de sortie 1 si le tableau est faux.
@@ -44,7 +44,7 @@ if (aDesHooks && lignesHooks === 0) manquants.push('hooks (plugins/ia-kit/hooks/
 if (!aDesHooks && lignesHooks > 0) enTrop.push('hooks (hooks/hooks.json n’existe plus)');
 
 if (manquants.length || enTrop.length) {
-  console.log('pre-commit : commit bloqué, le tableau « Contenu du plugin » du README ne correspond pas au plugin.');
+  console.log('pre-commit : commit bloqué, le tableau « Contenu d’ia-kit » du README ne correspond pas au plugin.');
   if (manquants.length) console.log(`Éléments sans ligne dans le tableau :\n${manquants.map((e) => `  - ${e}`).join('\n')}`);
   if (enTrop.length) console.log(`Lignes d’éléments qui n’existent plus :\n${enTrop.map((e) => `  - ${e}`).join('\n')}`);
   console.log('Corrige le tableau du README.md (format : | `nom` | type | description |), puis recommite.');

@@ -1,4 +1,4 @@
-# ia-kit
+# ia : mes plugins ia-kit et jeu-kit
 
 Mes plugins Claude Code : skills, commandes, agents et hooks réutilisables d'un projet à l'autre.
 
@@ -25,7 +25,7 @@ claude plugin install jeu-kit@gwendo8    # seulement pour créer des jeux
 
 > ⚠️ `/plugin` ne marche pas dans l'extension VS Code : toujours passer par `claude plugin ...` dans un terminal.
 
-**Où le plugin est actif (la « portée »)** : par défaut, il s'installe pour **tous tes projets** de l'ordinateur (portée `user`), sans rien à refaire projet par projet. Les commandes ne se lancent que si tu les tapes, et les hooks de synchro ne font rien sans `PROJET.md` et celui de surveillance ne parle qu'aux agents `back`, `front` et `auditeur` (et `developpeur`, `artiste` et `testeur` de jeu-kit), ou à la conversation principale quand elle devient lourde : il ne gêne donc pas les autres projets. Les hooks `reperage-erreurs`, `rappel-deploiement` et `retard-github`, eux, sont actifs partout, et c'est voulu : une erreur peut revenir dans n'importe quel projet, et n'importe quel projet peut être en retard sur GitHub (sans dépôt GitHub, `retard-github` ne fait rien). Deux autres portées existent, à installer depuis le dossier du projet :
+**Où un plugin est actif (la « portée »)** : par défaut, il s'installe pour **tous tes projets** de l'ordinateur (portée `user`), sans rien à refaire projet par projet. Les commandes ne se lancent que si tu les tapes, et les hooks de synchro d'ia-kit ne font rien sans `PROJET.md` et celui de surveillance ne parle qu'aux agents `back`, `front` et `auditeur` (et `developpeur`, `artiste` et `testeur` de jeu-kit), ou à la conversation principale quand elle devient lourde : il ne gêne donc pas les autres projets. Les hooks `reperage-erreurs`, `rappel-deploiement` et `retard-github` d'ia-kit, eux, sont actifs partout, et c'est voulu : une erreur peut revenir dans n'importe quel projet, et n'importe quel projet peut être en retard sur GitHub (sans dépôt GitHub, `retard-github` ne fait rien). Deux autres portées existent, à installer depuis le dossier du projet :
 
 | Portée | Où il est actif | Pour qui |
 | --- | --- | --- |
@@ -39,19 +39,19 @@ Pour reprendre un projet en cours (nouvelle conversation entre deux étapes) : `
 
 Prérequis : **Node.js 22.13 ou plus** (le MCP pgadmin en a besoin) et, pour ce MCP, **pgAdmin** installé avec ses serveurs enregistrés.
 
-Le plugin n'a pas de numéro de version dans `plugin.json` : Claude Code prend le code du dernier commit (le SHA), donc chaque push est une nouvelle version, sans rien à changer à la main.
+ia-kit n'a pas de numéro de version dans `plugin.json` : Claude Code prend le code du dernier commit (le SHA), donc chaque push est une nouvelle version, sans rien à changer à la main. jeu-kit, lui, a un numéro à augmenter à chaque modification (voir « Contenu de jeu-kit »).
 
 Mettre à jour après un push, puis relancer Claude Code :
 
 ```bash
 claude plugin marketplace update gwendo8   # récupère le catalogue à jour depuis GitHub
-claude plugin update ia-kit@gwendo8        # installe la nouvelle version du plugin
+claude plugin update ia-kit@gwendo8        # installe la nouvelle version d'ia-kit
 claude plugin update jeu-kit@gwendo8
 ```
 
-Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`claude plugin marketplace add /chemin/vers/ia`) : le plugin y est lu directement dans le dossier, relancer Claude Code suffit (`claude plugin marketplace list` montre la source : « Folder » ou GitHub). Attention, sur ce poste, une modification en cours dans `ia` s'applique à tous tes projets dès la relance, même sans commit.
+Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`claude plugin marketplace add /chemin/vers/ia`) : les plugins y sont lus directement dans le dossier, relancer Claude Code suffit (`claude plugin marketplace list` montre la source : « Folder » ou GitHub). Attention, sur ce poste, une modification en cours dans `ia` s'applique à tous tes projets dès la relance, même sans commit.
 
-### Contenu du plugin
+### Contenu d'ia-kit (applis web)
 
 | Élément | Type | À quoi ça sert |
 | --- | --- | --- |
@@ -142,7 +142,7 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 - Ignorés : la documentation elle-même (`PROJET.md`, `JOURNAL.md`, `fonctionnalites/`), les fichiers de verrouillage et tout ce que `.gitignore` exclut (`node_modules`, `dist`, `.env`…). Le `claude -p` du commit tourne avec `IA_KIT_SYNC_OFF=1`, pour ne pas redéclencher les hooks en boucle.
 - **Projet créé avant ces hooks** : les hooks de conversation marchent déjà. Pour le commit, copier `templates/commun/.husky/projet-sync.sh` dans le `.husky/` du projet et ajouter la ligne `sh .husky/projet-sync.sh commit` à `.husky/pre-commit`. Pour commiter depuis VS Code ou Cursor ouvert par le Dock (PATH réduit, `npx: command not found`), copier aussi `templates/commun/.husky/path.sh` et mettre `. .husky/path.sh` en première ligne de `.husky/pre-commit`.
 
-### Contenu de jeu-kit (équipe pour les jeux vidéo)
+### Contenu de jeu-kit (jeux vidéo)
 
 | Élément | Type | Modèle | À quoi ça sert |
 | --- | --- | --- | --- |
@@ -218,7 +218,7 @@ plugins/ia-kit/                   # équipe pour les applis web
 
   (Ce sont les hooks git **de ce dépôt**, pour développer le plugin ; à ne pas confondre avec les hooks projet-sync, qui tournent dans tes projets.)
   Le hook `pre-commit` fait alors quatre choses avant chaque commit :
-  - il **bloque** le commit si le tableau « Contenu du plugin » ne correspond plus au plugin, dans les deux sens : élément (commande, agent, skill, MCP, hooks) sans sa ligne, ou ligne d'un élément supprimé (script `.githooks/verifier-readme.js`) ;
+  - il **bloque** le commit si le tableau « Contenu d'ia-kit » ne correspond plus au plugin ia-kit, dans les deux sens : élément (commande, agent, skill, MCP, hooks) sans sa ligne, ou ligne d'un élément supprimé (script `.githooks/verifier-readme.js`) ;
   - il **bloque** le commit si un agent n'a pas le bloc « Règles communes » ou si ce bloc n'est plus identique dans tous les agents. Seuls les agents de lecture (aujourd'hui le `chercheur`) en sont dispensés : ils sont listés dans la variable `AGENTS_LECTURE` du hook. Un nouvel agent est donc vérifié d'office ; pour un nouvel agent de lecture, ajouter son nom à cette liste (le hook le rappelle s'il bloque) ;
   - il **bloque** le commit si une commande de spécialiste (elle fait appliquer un agent « directement dans cette session ») ne renvoie pas vers `regles/qui-fait-le-travail.md`, la règle commune qui dit quand la conversation fait le travail elle-même et quand elle le confie à l'agent ;
   - si le code du MCP pgadmin a changé, il **relance la compilation** (`npm run build`) et ajoute `dist/` au commit.
@@ -232,5 +232,5 @@ plugins/ia-kit/                   # équipe pour les applis web
 - On modifie **uniquement dans ce dépôt**, jamais dans un projet qui utilise le plugin (les fichiers installés sont écrasés à chaque mise à jour).
 - Aucun secret dans le dépôt : utiliser des variables d'environnement (`${MON_TOKEN}`).
 - Tester en local avant de push : `claude plugin marketplace add /chemin/vers/ia`.
-- **Tout nouvel élément du plugin (commande, agent, MCP, hook, skill…) s'ajoute au tableau « Contenu du plugin »**, dans le même commit.
+- **Tout nouvel élément d'ia-kit (commande, agent, MCP, hook, skill…) s'ajoute au tableau « Contenu d'ia-kit », et tout nouvel élément de jeu-kit au tableau « Contenu de jeu-kit »**, dans le même commit.
 - Agents : le bloc « Règles communes » est copié à l'identique en tête de chaque agent (un agent ne voit que son propre fichier). **Le modifier dans tous les agents à la fois.** Chaque agent sert au démarrage comme pour faire évoluer ou corriger le projet ; il lit tout le projet mais ne modifie que sa partie.

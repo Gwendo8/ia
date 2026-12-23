@@ -37,6 +37,6 @@ fi
 {
   echo "Fichiers du plugin modifiés sans que README.md bouge :"
   echo "$CHANGES"
-  echo "Vérifie que README.md décrit toujours la réalité : tableau « Contenu du plugin » (une ligne par élément, descriptions justes), « Structure », paragraphes d'explication (MCP, hooks…), « Développer » et « Règles ». Corrige ce qui est faux ou manquant. Si tout est déjà juste, dis-le en une ligne sans rien modifier."
+  echo "Vérifie que README.md décrit toujours la réalité : tableaux « Contenu d'ia-kit » et « Contenu de jeu-kit » (une ligne par élément, descriptions justes), « Structure », paragraphes d'explication (MCP, hooks…), « Développer » et « Règles ». Corrige ce qui est faux ou manquant. Si tout est déjà juste, dis-le en une ligne sans rien modifier."
 } >&2
 exit 2
