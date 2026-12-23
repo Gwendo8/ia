@@ -8,6 +8,11 @@
       "name": "ia-kit",
       "source": "./plugins/ia-kit",
       "description": "Mes skills, commandes, agents et hooks Claude Code réutilisables."
+    },
+    {
+      "name": "jeu-kit",
+      "source": "./plugins/jeu-kit",
+      "description": "Une équipe d'agents pour créer des jeux vidéo : chef, game designer, développeur, artiste, testeur et juriste."
     }
   ]
 }

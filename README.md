@@ -133,6 +133,13 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 - Ignorés : la documentation elle-même (`PROJET.md`, `JOURNAL.md`, `fonctionnalites/`), les fichiers de verrouillage et tout ce que `.gitignore` exclut (`node_modules`, `dist`, `.env`…). Le `claude -p` du commit tourne avec `IA_KIT_SYNC_OFF=1`, pour ne pas redéclencher les hooks en boucle.
 - **Projet créé avant ces hooks** : les hooks de conversation marchent déjà. Pour le commit, copier `templates/commun/.husky/projet-sync.sh` dans le `.husky/` du projet et ajouter la ligne `sh .husky/projet-sync.sh commit` à `.husky/pre-commit`. Pour commiter depuis VS Code ou Cursor ouvert par le Dock (PATH réduit, `npx: command not found`), copier aussi `templates/commun/.husky/path.sh` et mettre `. .husky/path.sh` en première ligne de `.husky/pre-commit`.
 
+### Contenu de jeu-kit (équipe pour les jeux vidéo)
+
+| Élément | Type | Modèle | À quoi ça sert |
+| --- | --- | --- | --- |
+| **chef-jeu** | commande | celui de la conversation | Cadre un nouveau jeu ou reprend un jeu en cours, puis dirige l'équipe. Fait les commits, jamais les agents. |
+<!-- fin du tableau jeu-kit -->
+
 ## Compléments à installer (une fois par ordinateur)
 
 Les agents `design` (frontend-design), `front` et `auditeur` (Impeccable, Vercel) utilisent ces skills s'ils sont installés. Sinon, ils le signalent en une phrase avec la commande d'installation, puis font sans. Ils s'installent sur la machine, pas sur le compte : à refaire sur chaque poste.
