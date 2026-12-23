@@ -1,6 +1,13 @@
 # ia-kit
 
-Mon plugin Claude Code : skills, commandes, agents et hooks réutilisables d'un projet à l'autre.
+Mes plugins Claude Code : skills, commandes, agents et hooks réutilisables d'un projet à l'autre.
+
+| Plugin | Pour quoi | Lancer l'équipe |
+| --- | --- | --- |
+| **ia-kit** | Les applis web | `/ia-kit:chef` |
+| **jeu-kit** | Les jeux vidéo | `/jeu-kit:chef-jeu` |
+
+Le nom du plugin est toujours devant la commande ou l'agent : c'est ce qui distingue les deux équipes.
 
 🗺️ **[Voir la carte du plugin](https://gwendo8.github.io/ia/carte.html)** : tout ia-kit d'un coup d'œil (agents, commandes, outils, gardiens). Elle est refaite à chaque commit par `.githooks/pre-commit` et mise en ligne par GitHub Pages à chaque push.
 
@@ -13,6 +20,7 @@ Dans un terminal :
 ```bash
 claude plugin marketplace add Gwendo8/ia
 claude plugin install ia-kit@gwendo8
+claude plugin install jeu-kit@gwendo8    # seulement pour créer des jeux
 ```
 
 > ⚠️ `/plugin` ne marche pas dans l'extension VS Code : toujours passer par `claude plugin ...` dans un terminal.
@@ -38,6 +46,7 @@ Mettre à jour après un push, puis relancer Claude Code :
 ```bash
 claude plugin marketplace update gwendo8   # récupère le catalogue à jour depuis GitHub
 claude plugin update ia-kit@gwendo8        # installe la nouvelle version du plugin
+claude plugin update jeu-kit@gwendo8
 ```
 
 Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`claude plugin marketplace add /chemin/vers/ia`) : le plugin y est lu directement dans le dossier, relancer Claude Code suffit (`claude plugin marketplace list` montre la source : « Folder » ou GitHub). Attention, sur ce poste, une modification en cours dans `ia` s'applique à tous tes projets dès la relance, même sans commit.
@@ -145,6 +154,12 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 | **juriste** | agent et commande | Sonnet | Licences, marques et crédits. Tient `CREDITS.md` à jour. |
 <!-- fin du tableau jeu-kit -->
 
+- **Nouveau jeu** : `/jeu-kit:chef-jeu <ton idée>`. **Jeu en cours** : ouvre son dossier et lance `/jeu-kit:chef-jeu`. **Petite modif** : appelle directement un spécialiste, par exemple `/jeu-kit:developpeur`, c'est plus léger pour le quota.
+- **Avec ia-kit** : jeu-kit fonctionne seul, mais profite de l'agent `chercheur` et des hooks d'ia-kit quand les deux sont installés. La mise à jour automatique de `PROJET.md` ne sert que si le jeu a ce fichier.
+- **Règles communes** : le bloc est identique dans les cinq agents de jeu-kit, et différent de celui d'ia-kit. Le modifier dans les cinq à la fois.
+- **Version** : `plugins/jeu-kit/.claude-plugin/plugin.json` a un numéro de version. L'augmenter à chaque modification, sinon les postes qui installent depuis GitHub ne reçoivent pas la mise à jour.
+- **Contrôles avant commit** : le pre-commit et la carte ne couvrent que ia-kit. Pour jeu-kit, vérifier à la main ce tableau et les règles communes, puis lancer `claude plugin validate plugins/jeu-kit`.
+
 ## Compléments à installer (une fois par ordinateur)
 
 Les agents `design` (frontend-design), `front` et `auditeur` (Impeccable, Vercel) utilisent ces skills s'ils sont installés. Sinon, ils le signalent en une phrase avec la commande d'installation, puis font sans. Ils s'installent sur la machine, pas sur le compte : à refaire sur chaque poste.
@@ -164,7 +179,11 @@ mkdir -p ~/.claude/skills/web-design-guidelines && curl -fsSL https://raw.github
 
 ```
 .claude-plugin/marketplace.json   # déclare les plugins du dépôt
-plugins/ia-kit/
+plugins/jeu-kit/                  # équipe pour les jeux vidéo
+├── .claude-plugin/plugin.json    # infos du plugin et numéro de version
+├── commands/<nom>.md             # chef-jeu et une commande par agent
+└── agents/<nom>.md               # les cinq spécialistes
+plugins/ia-kit/                   # équipe pour les applis web
 ├── .claude-plugin/plugin.json    # infos du plugin (nom, description…)
 ├── skills/<nom>/SKILL.md         # skills, utilisés automatiquement par Claude (erreurs)
 ├── commands/<nom>.md             # commandes /slash
