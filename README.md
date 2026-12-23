@@ -139,6 +139,7 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 | --- | --- | --- | --- |
 | **chef-jeu** | commande | celui de la conversation | Cadre un nouveau jeu ou reprend un jeu en cours, puis dirige l'équipe. Fait les commits, jamais les agents. |
 | **game-designer** | agent et commande | Opus | Règles, équilibre et ce qui rend le jeu amusant. Écrit `GAMEPLAY.md`. |
+| **developpeur** | agent et commande | Sonnet | Code le jeu (Godot par défaut), branche les modèles et les sons, écrit un essai automatique par fonctionnalité. |
 <!-- fin du tableau jeu-kit -->
 
 ## Compléments à installer (une fois par ordinateur)
