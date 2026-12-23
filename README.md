@@ -9,7 +9,7 @@ Mes plugins Claude Code : skills, commandes, agents et hooks réutilisables d'un
 
 Le nom du plugin est toujours devant la commande ou l'agent : c'est ce qui distingue les deux équipes.
 
-🗺️ **[Voir la carte du plugin](https://gwendo8.github.io/ia/carte.html)** : tout ia-kit d'un coup d'œil (agents, commandes, outils, gardiens). Elle est refaite à chaque commit par `.githooks/pre-commit` et mise en ligne par GitHub Pages à chaque push.
+🗺️ **[Voir la carte des plugins](https://gwendo8.github.io/ia/carte.html)** : tout ia-kit d'un coup d'œil (agents, commandes, outils, gardiens), avec l'équipe de jeu-kit. Elle est refaite à chaque commit par `.githooks/pre-commit` et mise en ligne par GitHub Pages à chaque push.
 
 ## Utilisation
 
@@ -158,7 +158,7 @@ Inutile sur le poste où le catalogue a été ajouté depuis le dossier local (`
 - **Avec ia-kit** : jeu-kit fonctionne seul, mais profite de l'agent `chercheur` et des hooks d'ia-kit quand les deux sont installés. La mise à jour automatique de `PROJET.md` ne sert que si le jeu a ce fichier.
 - **Règles communes** : le bloc est identique dans les cinq agents de jeu-kit, et différent de celui d'ia-kit. Le modifier dans les cinq à la fois.
 - **Version** : `plugins/jeu-kit/.claude-plugin/plugin.json` a un numéro de version. L'augmenter à chaque modification, sinon les postes qui installent depuis GitHub ne reçoivent pas la mise à jour.
-- **Contrôles avant commit** : le pre-commit et la carte ne couvrent que ia-kit. Pour jeu-kit, vérifier à la main ce tableau et les règles communes, puis lancer `claude plugin validate plugins/jeu-kit`.
+- **Contrôles avant commit** : la carte montre jeu-kit, mais les contrôles du pre-commit ne couvrent que ia-kit. Pour jeu-kit, vérifier à la main ce tableau et les règles communes, puis lancer `claude plugin validate plugins/jeu-kit`.
 
 ## Compléments à installer (une fois par ordinateur)
 

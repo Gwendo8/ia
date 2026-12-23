@@ -1,4 +1,4 @@
-// Génère carte.html : la carte mentale du plugin ia-kit (commandes, agents, outils, gardiens).
+// Génère carte.html : la carte mentale des plugins ia-kit (commandes, agents, outils, gardiens) et jeu-kit (équipe).
 // Tout est lu dans les fichiers du plugin (versions du commit en préparation, index git) :
 // un agent, une commande, un hook ou un serveur MCP ajouté apparaît tout seul au commit suivant.
 // Lancé par .githooks/pre-commit, qui ajoute ensuite carte.html au commit.
@@ -24,7 +24,7 @@ function entete(texte) {
   if (!m) return res;
   for (const ligne of m[1].split('\n')) {
     const i = ligne.indexOf(':');
-    if (i > 0) res[ligne.slice(0, i).trim()] = ligne.slice(i + 1).trim();
+    if (i > 0) res[ligne.slice(0, i).trim()] = ligne.slice(i + 1).trim().replace(/^"(.*)"$/, '$1');
   }
   return res;
 }
@@ -85,6 +85,27 @@ commandes.sort((a, b) => {
   if (ia !== ib) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
   return a.id.localeCompare(b.id);
 });
+
+// --- Équipe jeux (plugin jeu-kit) : le chef-jeu, puis chaque agent avec sa commande ---------------
+const equipeJeux = [];
+const sansAccents = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-');
+for (const f of git('ls-files plugins/jeu-kit/commands').split('\n').filter(Boolean)) {
+  const id = f.split('/').pop().replace(/\.md$/, '');
+  const cmd = entete(indexe(f));
+  const [debut, ...reste] = (cmd.description ?? '').split(' — ');
+  const agent = indexe(`plugins/jeu-kit/agents/${id}.md`);
+  const e = entete(agent);
+  const ph = phrases(e.description).filter((p) => !/^À utiliser/.test(p));
+  equipeJeux.push({
+    id,
+    // Le début de la description de la commande donne le nom avec ses accents (« Développeur »).
+    titre: sansAccents(debut) === id ? debut : majuscule(id.replace(/-/g, ' ')),
+    court: majuscule(sansParentheses(reste.join(' — '))),
+    detail: ph.join(' '),
+    tags: [modele(e.model), ...(agent ? [`agent jeu-kit:${id}`] : []), `/jeu-kit:${id}`],
+  });
+}
+equipeJeux.sort((a, b) => (b.id === 'chef-jeu') - (a.id === 'chef-jeu') || a.id.localeCompare(b.id));
 
 // --- Outils (serveurs MCP) ------------------------------------------------------------------
 const TEXTES_OUTILS = {
@@ -173,7 +194,8 @@ for (const f of fichiers) {
 
 // --- Page -----------------------------------------------------------------------------------
 const BRANCHES = [
-  { id: 'equipe', titre: "L'équipe", intro: 'Les agents : des Claude spécialisés, chacun dans son métier.', items: agents, cote: 'gauche' },
+  { id: 'equipe', titre: "L'équipe web", intro: 'Les agents : des Claude spécialisés, chacun dans son métier.', items: agents, cote: 'gauche' },
+  ...(equipeJeux.length ? [{ id: 'jeux', titre: "L'équipe jeux", intro: 'Le plugin jeu-kit : une autre équipe, pour créer des jeux vidéo.', items: equipeJeux, cote: 'gauche' }] : []),
   { id: 'outils', titre: 'Outils', intro: 'Des outils en plus que le plugin branche sur Claude.', items: outils, cote: 'gauche' },
   { id: 'cmd', titre: 'Commandes', intro: 'Ce que tu tapes dans Claude Code pour lancer quelque chose.', items: commandes, cote: 'droite' },
   { id: 'gardiens', titre: 'Gardiens', intro: 'Ils travaillent tout seuls, au bon moment, sans qu’on le demande.', items: gardiens, cote: 'droite' },
@@ -198,22 +220,22 @@ const page = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carte d'ia-kit</title>
+<title>Carte d'ia-kit et jeu-kit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Carte mentale : ia-kit au centre, deux branches de chaque côté, reliées par des courbes. */
+/* Carte mentale : les plugins au centre, les branches de chaque côté, reliées par des courbes. */
 :root {
   --bg: #F5F6FA; --carte: #FFFFFF; --texte: #1B2133; --doux: #5D6579; --trait: #DDE1EA;
-  --equipe: #E2683C; --outils: #1C9A6C; --cmd: #2F6BD8; --gardiens: #7B55C9;
+  --equipe: #E2683C; --jeux: #C73E78; --outils: #1C9A6C; --cmd: #2F6BD8; --gardiens: #7B55C9;
   --titre: "Outfit", "Avenir Next", system-ui, sans-serif;
   --corps: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #11141C; --carte: #1A1F2B; --texte: #E8EBF2; --doux: #9AA2B4; --trait: #2B3242;
-    --equipe: #F2875F; --outils: #3CC492; --cmd: #6A97F0; --gardiens: #A585EC; color-scheme: dark; }
+    --equipe: #F2875F; --jeux: #EE7FAE; --outils: #3CC492; --cmd: #6A97F0; --gardiens: #A585EC; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--texte); font: 15px/1.5 var(--corps); padding: 28px max(16px, 3vw) 48px; }
@@ -228,7 +250,7 @@ svg.liens path { fill: none; stroke-width: 4; stroke-linecap: round; opacity: .5
 .coeur strong { font: 800 34px/1 var(--titre); }
 .coeur small { margin-top: 6px; font-size: 13px; opacity: .8; }
 .branche { --c: var(--texte); background: var(--carte); border: 1px solid var(--trait); border-radius: 18px; padding: 16px 18px 14px; }
-.b-equipe { --c: var(--equipe); } .b-outils { --c: var(--outils); } .b-cmd { --c: var(--cmd); } .b-gardiens { --c: var(--gardiens); }
+.b-equipe { --c: var(--equipe); } .b-jeux { --c: var(--jeux); } .b-outils { --c: var(--outils); } .b-cmd { --c: var(--cmd); } .b-gardiens { --c: var(--gardiens); }
 .bulle { margin: 0; display: inline-flex; align-items: center; gap: 10px; background: var(--c); color: #fff; font: 700 20px/1 var(--titre); padding: 9px 16px; border-radius: 999px; }
 .bulle .nb { background: rgba(255,255,255,.25); border-radius: 999px; font-size: 13px; padding: 3px 8px; }
 .intro { margin: 8px 0 10px; color: var(--doux); font-size: 14px; }
@@ -266,11 +288,11 @@ footer { max-width: 1280px; margin: 28px auto 0; text-align: center; color: var(
   <svg class="liens" id="liens" aria-hidden="true"></svg>
   <div class="colonne">${BRANCHES.filter((b) => b.cote === 'gauche').map(branche).join('')}
   </div>
-  <div class="centre"><div class="coeur" id="coeur"><strong>ia-kit</strong><small>ton plugin</small></div></div>
+  <div class="centre"><div class="coeur" id="coeur"><strong>ia-kit</strong><small>et jeu-kit</small></div></div>
   <div class="colonne">${BRANCHES.filter((b) => b.cote === 'droite').map(branche).join('')}
   </div>
 </main>
-<footer>Carte refaite automatiquement à chaque commit du dépôt ia, à partir des fichiers du plugin.</footer>
+<footer>Carte refaite automatiquement à chaque commit du dépôt ia, à partir des fichiers des plugins.</footer>
 <script>
 (function () {
   var carte = document.getElementById('carte'), svg = document.getElementById('liens'), coeur = document.getElementById('coeur');

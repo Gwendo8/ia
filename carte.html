@@ -4,22 +4,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carte d'ia-kit</title>
+<title>Carte d'ia-kit et jeu-kit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Carte mentale : ia-kit au centre, deux branches de chaque côté, reliées par des courbes. */
+/* Carte mentale : les plugins au centre, les branches de chaque côté, reliées par des courbes. */
 :root {
   --bg: #F5F6FA; --carte: #FFFFFF; --texte: #1B2133; --doux: #5D6579; --trait: #DDE1EA;
-  --equipe: #E2683C; --outils: #1C9A6C; --cmd: #2F6BD8; --gardiens: #7B55C9;
+  --equipe: #E2683C; --jeux: #C73E78; --outils: #1C9A6C; --cmd: #2F6BD8; --gardiens: #7B55C9;
   --titre: "Outfit", "Avenir Next", system-ui, sans-serif;
   --corps: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #11141C; --carte: #1A1F2B; --texte: #E8EBF2; --doux: #9AA2B4; --trait: #2B3242;
-    --equipe: #F2875F; --outils: #3CC492; --cmd: #6A97F0; --gardiens: #A585EC; color-scheme: dark; }
+    --equipe: #F2875F; --jeux: #EE7FAE; --outils: #3CC492; --cmd: #6A97F0; --gardiens: #A585EC; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--texte); font: 15px/1.5 var(--corps); padding: 28px max(16px, 3vw) 48px; }
@@ -34,7 +34,7 @@ svg.liens path { fill: none; stroke-width: 4; stroke-linecap: round; opacity: .5
 .coeur strong { font: 800 34px/1 var(--titre); }
 .coeur small { margin-top: 6px; font-size: 13px; opacity: .8; }
 .branche { --c: var(--texte); background: var(--carte); border: 1px solid var(--trait); border-radius: 18px; padding: 16px 18px 14px; }
-.b-equipe { --c: var(--equipe); } .b-outils { --c: var(--outils); } .b-cmd { --c: var(--cmd); } .b-gardiens { --c: var(--gardiens); }
+.b-equipe { --c: var(--equipe); } .b-jeux { --c: var(--jeux); } .b-outils { --c: var(--outils); } .b-cmd { --c: var(--cmd); } .b-gardiens { --c: var(--gardiens); }
 .bulle { margin: 0; display: inline-flex; align-items: center; gap: 10px; background: var(--c); color: #fff; font: 700 20px/1 var(--titre); padding: 9px 16px; border-radius: 999px; }
 .bulle .nb { background: rgba(255,255,255,.25); border-radius: 999px; font-size: 13px; padding: 3px 8px; }
 .intro { margin: 8px 0 10px; color: var(--doux); font-size: 14px; }
@@ -72,7 +72,7 @@ footer { max-width: 1280px; margin: 28px auto 0; text-align: center; color: var(
   <svg class="liens" id="liens" aria-hidden="true"></svg>
   <div class="colonne">
     <section class="branche b-equipe" data-branche="equipe">
-      <h2 class="bulle"><span>L'équipe</span><span class="nb">6</span></h2>
+      <h2 class="bulle"><span>L'équipe web</span><span class="nb">6</span></h2>
       <p class="intro">Les agents : des Claude spécialisés, chacun dans son métier.</p>
       <ul>
         <li><details>
@@ -101,6 +101,36 @@ footer { max-width: 1280px; margin: 28px auto 0; text-align: center; color: var(
         </details></li>
       </ul>
     </section>
+    <section class="branche b-jeux" data-branche="jeux">
+      <h2 class="bulle"><span>L'équipe jeux</span><span class="nb">6</span></h2>
+      <p class="intro">Le plugin jeu-kit : une autre équipe, pour créer des jeux vidéo.</p>
+      <ul>
+        <li><details>
+          <summary><span class="nom">Chef jeu</span><span class="court">Cadre un nouveau jeu ou reprend un jeu en cours, puis dirige les agents spécialistes</span></summary>
+          <div class="plus"><div class="tags"><span>modèle de ta session</span><span>/jeu-kit:chef-jeu</span></div></div>
+        </details></li>
+        <li><details>
+          <summary><span class="nom">Artiste</span><span class="court">Modèles 3D, images, menus et sons, à part et avec variantes</span></summary>
+          <div class="plus"><p>Artiste du jeu (modèles 3D, images, menus, sons). Crée les éléments à part, montre un premier modèle fini puis des variantes numérotées, et prépare les fichiers choisis pour le jeu.</p><div class="tags"><span>Opus · le plus fort</span><span>agent jeu-kit:artiste</span><span>/jeu-kit:artiste</span></div></div>
+        </details></li>
+        <li><details>
+          <summary><span class="nom">Développeur</span><span class="court">Code une fonctionnalité du jeu ou corrige un bug</span></summary>
+          <div class="plus"><p>Développeur de jeu (Godot, GDScript). Code les règles, les scènes, les menus, la sauvegarde et le branchement des modèles et des sons, avec un essai automatique pour chaque fonctionnalité.</p><div class="tags"><span>Sonnet · équilibré</span><span>agent jeu-kit:developpeur</span><span>/jeu-kit:developpeur</span></div></div>
+        </details></li>
+        <li><details>
+          <summary><span class="nom">Game designer</span><span class="court">Règles, équilibre et ce qui rend le jeu amusant</span></summary>
+          <div class="plus"><p>Game designer. Définit en dialogue ce qui rend le jeu amusant : boucle de jeu, règles, difficulté, argent, progression, puis écrit GAMEPLAY.md avec les valeurs à régler.</p><div class="tags"><span>Opus · le plus fort</span><span>agent jeu-kit:game-designer</span><span>/jeu-kit:game-designer</span></div></div>
+        </details></li>
+        <li><details>
+          <summary><span class="nom">Juriste</span><span class="court">Licences, marques, noms et crédits du jeu</span></summary>
+          <div class="plus"><p>Contrôle des droits du jeu : licences des modèles, images, sons et polices, marques, noms inventés, crédits et règles de publication. Tient CREDITS.md à jour.</p><div class="tags"><span>Sonnet · équilibré</span><span>agent jeu-kit:juriste</span><span>/jeu-kit:juriste</span></div></div>
+        </details></li>
+        <li><details>
+          <summary><span class="nom">Testeur</span><span class="court">Cherche les bugs et écrit AUDIT.md</span></summary>
+          <div class="plus"><p>Testeur et auditeur de jeu. Joue par des essais automatiques, cherche les bugs, les triches, les blocages et les lenteurs, vérifie chaque problème et écrit AUDIT.md, sans corriger le code des autres.</p><div class="tags"><span>Opus · le plus fort</span><span>agent jeu-kit:testeur</span><span>/jeu-kit:testeur</span></div></div>
+        </details></li>
+      </ul>
+    </section>
     <section class="branche b-outils" data-branche="outils">
       <h2 class="bulle"><span>Outils</span><span class="nb">2</span></h2>
       <p class="intro">Des outils en plus que le plugin branche sur Claude.</p>
@@ -116,7 +146,7 @@ footer { max-width: 1280px; margin: 28px auto 0; text-align: center; color: var(
       </ul>
     </section>
   </div>
-  <div class="centre"><div class="coeur" id="coeur"><strong>ia-kit</strong><small>ton plugin</small></div></div>
+  <div class="centre"><div class="coeur" id="coeur"><strong>ia-kit</strong><small>et jeu-kit</small></div></div>
   <div class="colonne">
     <section class="branche b-cmd" data-branche="cmd">
       <h2 class="bulle"><span>Commandes</span><span class="nb">8</span></h2>
@@ -204,7 +234,7 @@ footer { max-width: 1280px; margin: 28px auto 0; text-align: center; color: var(
     </section>
   </div>
 </main>
-<footer>Carte refaite automatiquement à chaque commit du dépôt ia, à partir des fichiers du plugin.</footer>
+<footer>Carte refaite automatiquement à chaque commit du dépôt ia, à partir des fichiers des plugins.</footer>
 <script>
 (function () {
   var carte = document.getElementById('carte'), svg = document.getElementById('liens'), coeur = document.getElementById('coeur');
