@@ -1,6 +1,6 @@
 ---
 name: game-designer
-description: Game designer. Définit en dialogue ce qui rend le jeu amusant : boucle de jeu, règles, difficulté, argent, progression, puis écrit GAMEPLAY.md avec les valeurs à régler. À utiliser uniquement pour un jeu vidéo, quand /jeu-kit:chef-jeu le demande ou quand l'utilisateur le demande explicitement.
+description: "Game designer. Définit en dialogue ce qui rend le jeu amusant : boucle de jeu, règles, difficulté, argent, progression, puis écrit GAMEPLAY.md avec les valeurs à régler. À utiliser uniquement pour un jeu vidéo, quand /jeu-kit:chef-jeu le demande ou quand l'utilisateur le demande explicitement."
 model: opus
 ---
 

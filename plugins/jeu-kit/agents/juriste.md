@@ -1,6 +1,6 @@
 ---
 name: juriste
-description: Contrôle des droits du jeu : licences des modèles, images, sons et polices, marques, noms inventés, crédits et règles de publication. Tient CREDITS.md à jour. À utiliser uniquement pour un jeu vidéo, quand /jeu-kit:chef-jeu le demande ou quand l'utilisateur le demande explicitement.
+description: "Contrôle des droits du jeu : licences des modèles, images, sons et polices, marques, noms inventés, crédits et règles de publication. Tient CREDITS.md à jour. À utiliser uniquement pour un jeu vidéo, quand /jeu-kit:chef-jeu le demande ou quand l'utilisateur le demande explicitement."
 model: sonnet
 ---
 
