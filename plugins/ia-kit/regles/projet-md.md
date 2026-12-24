@@ -31,6 +31,7 @@ Version courte de cette règle, à modifier en même temps : règle commune 3 de
 
 - **Fonctionnalité existante** : le détail va dans sa fiche ; le sommaire change seulement si le statut ou les fichiers principaux changent.
 - **Nouvelle fonctionnalité** : crée sa fiche, puis son entrée dans le sommaire avec le lien.
+- **`CAHIER-DES-CHARGES.md`** (le besoin) : dès qu'un travail ajoute, retire ou change une fonctionnalité, un droit ou une règle du besoin, réécris la partie concernée pour qu'elle décrive l'état actuel (pas de ligne datée ajoutée à la fin). Les détails techniques restent dans la fiche. Pourquoi : sur Platine, le cahier des charges n'avait suivi ni l'import de playlist ni les Playlists Platine, et parlait encore de Jamendo, retiré un mois et demi plus tôt (2026-12-24).
 - **Les `README.md` de `client/` et `server/`** gardent seulement les conventions communes à tout le code (lancer, scripts, organisation des dossiers, règles) : le fonctionnement d'une fonctionnalité, ses composants et ses pièges vont dans sa fiche. Pourquoi : sur Platine, le README du client avait grossi d'une partie par fonctionnalité, en double avec les fiches (2026-12-20).
 - Relis le fichier juste avant d'écrire et touche seulement à ce qui concerne ton travail.
 - Une raison inconnue s'écrit « ❓ à demander » : elle sera demandée à l'utilisateur.

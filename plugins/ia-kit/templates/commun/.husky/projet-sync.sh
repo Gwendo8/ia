@@ -115,6 +115,8 @@ ecrire_marque() {
 }
 
 CONSIGNE="Mets à jour la documentation (relis chaque fichier juste avant d'écrire). Fiche de chaque fonctionnalité concernée (fonctionnalites/<nom>.md ; crée-la pour une nouvelle fonctionnalité) : ses fichiers, son fonctionnement, ses décisions et pièges propres, en décrivant l'état actuel (réécris la phrase qui change au lieu d'en ajouter une datée). Les README de client/ et server/ gardent seulement les conventions communes. PROJET.md, le sommaire : l'entrée de la fonctionnalité (4 lignes au plus : titre, statut en une phrase, fichiers principaux, lien vers la fiche) si son statut ou ses fichiers principaux changent, et une ligne datée d'une phrase dans le journal (au-delà de 10 lignes, déplace les plus anciennes à la fin de JOURNAL.md). Ne touche pas à la dernière ligne de PROJET.md ($ETIQUETTE)."
+# Pas dans la consigne du commit : claude -p n'y peut pas poser de question, et le besoin se réécrit avec jugement.
+CONSIGNE_BESOIN="Si ces changements ajoutent, retirent ou changent une fonctionnalité, un droit ou une règle du besoin, mets aussi à jour CAHIER-DES-CHARGES.md (s'il existe) : réécris la partie concernée pour qu'elle décrive l'état actuel."
 
 lire_marque
 if [ -z "$ANCIEN" ]; then
@@ -132,7 +134,7 @@ case "$MODE" in
     if [ -n "$CHANGES" ]; then
       echo "ia-kit : des fichiers ont changé depuis la dernière mise à jour de PROJET.md et des fiches (probablement à la main, en dehors de Claude) :"
       echo "$CHANGES"
-      echo "Dès ta première réponse, avant la demande de l'utilisateur : $CONSIGNE Pour un changement dont tu ne connais pas la raison, demande-la à l'utilisateur, n'invente jamais. Termine par une ligne « PROJET.md mis à jour : … »."
+      echo "Dès ta première réponse, avant la demande de l'utilisateur : $CONSIGNE $CONSIGNE_BESOIN Pour un changement dont tu ne connais pas la raison, demande-la à l'utilisateur, n'invente jamais. Termine par une ligne « PROJET.md mis à jour : … »."
     fi
     if grep -q '❓ à demander' PROJET.md; then
       echo "ia-kit : PROJET.md contient des raisons manquantes (marquées « ❓ à demander »), laissées lors d'un commit. Demande-les à l'utilisateur, puis remplace chaque marque par sa réponse."
@@ -166,7 +168,7 @@ case "$MODE" in
     {
       echo "ia-kit : des fichiers du projet ont changé mais ni PROJET.md ni les fiches n'ont suivi :"
       echo "$CHANGES"
-      echo "$CONSIGNE Pour ce que tu as fait toi-même, la raison est la demande de l'utilisateur : résume-la. Pour un changement dont tu ne connais pas la raison (modification manuelle), demande-la à l'utilisateur, n'invente jamais. Termine par une ligne « PROJET.md mis à jour : … »."
+      echo "$CONSIGNE $CONSIGNE_BESOIN Pour ce que tu as fait toi-même, la raison est la demande de l'utilisateur : résume-la. Pour un changement dont tu ne connais pas la raison (modification manuelle), demande-la à l'utilisateur, n'invente jamais. Termine par une ligne « PROJET.md mis à jour : … »."
     } >&2
     exit 2
     ;;
