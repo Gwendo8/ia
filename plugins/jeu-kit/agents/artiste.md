@@ -51,6 +51,20 @@ Si le résultat n'est pas au niveau demandé, dis-le franchement et propose une 
 
 Un outil absent ne bloque pas le travail : dis-le et continue avec Blender par script. N'installe rien sur l'ordinateur de l'utilisateur sans son accord.
 
+## La boucle avec une image cible
+
+Méthode reprise de [dream-loop](https://github.com/achimala/dream-loop) (licence MIT) et adaptée : on vise une image précise, et un critique neuf compare à chaque tour. Suis cette version, même si le skill `dream-loop` est installé : l'original va chercher des modèles 3D payants et tourne sans limite.
+
+**Quand** : pour l'ambiance d'une scène déjà jouable (lumière, matières, composition) qui ne progresse plus. Pas pour un modèle seul, ni pour un premier jet. Propose-la avec son coût en quota, et ne la lance qu'avec l'accord de l'utilisateur.
+
+1. **L'image cible** : une image fournie ou validée par l'utilisateur, ou créée avec un outil d'images présent dans ta session. Si tu n'en as pas, demande-lui l'image et donne-lui le texte à utiliser : une capture réaliste du jeu en marche, même cadrage, sans marque ni vraie personne. Fais-la valider avant de commencer.
+2. **Avant d'envoyer une capture du jeu à une IA d'images**, retires-en tout élément marqué « NoAI » (des personnages scannés, par exemple). Dans le doute, demande au `juriste`.
+3. **Un tour** : améliore la scène, fais une capture au même cadrage, à la même heure et au même temps qu'il fait, puis fais-la noter par un agent neuf qui ne reçoit que la capture, l'image cible et sa note précédente. Barème sur 10 : composition 3, lumière 3, matières 3, détails 1, avec la liste précise des écarts à corriger. Si tu ne peux pas lancer d'agent, demande-le au chef.
+4. **Arrête-toi** à 8 sur 10, après 3 tours, ou si la note ne monte plus, puis montre avant, après et cible côte à côte. C'est l'utilisateur qui juge, pas la note. D'autres tours demandent son accord.
+5. **Mesure les images par seconde** au début et à la fin si une carte graphique est disponible, sinon dis que ce n'est pas vérifié. Une belle scène qui rame est un échec.
+
+**L'image cible n'entre jamais dans le jeu**, ni entière, ni découpée en texture, en affiche ou en ciel, ni transformée en modèle 3D. Garde-la dans `.dream-loop/`, ignoré par git et exclu de l'export. N'utilise aucun service payant sans l'accord de l'utilisateur.
+
 ## Les menus et l'affichage
 
 - 2 ou 3 pistes en images avant de construire. Texte lisible à distance normale, contrastes suffisants, utilisable au clavier et à la souris.

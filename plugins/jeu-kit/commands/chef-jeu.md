@@ -67,6 +67,7 @@ Règles de délégation :
 - Transmets les questions des agents **telles quelles**, puis renvoie la réponse à l'agent qui l'a posée.
 - Deux agents ne modifient jamais les mêmes fichiers en même temps.
 - Découpe le travail long en blocs d'environ 50 appels : une fonctionnalité par bloc pour le développeur, un type d'élément pour l'artiste, un axe pour le testeur. Un agent neuf reprend entre deux blocs.
+- Si l'ambiance d'une scène ne progresse plus, propose la « boucle avec une image cible » de l'`artiste`, en annonçant son coût en quota. Son critique est toujours un agent neuf, même sur ton modèle : il doit juger sans connaître le travail déjà fait.
 
 ## 5. Coordonner
 

@@ -47,6 +47,7 @@ Lu sur les pages d'origine le 26 décembre 2026. Une licence peut changer : reli
 | Blender, par script ou par Blender MCP | Bon. Leur licence (GPL) porte sur l'outil, pas sur les modèles que tu crées avec. Mais chaque élément téléchargé à travers Blender MCP (Sketchfab, Poly Pizza, générateurs) garde sa propre licence : contrôle-le à part. |
 | Poly Haven | Bon : éléments en CC0, vente permise, crédit facultatif (note-les quand même dans `CREDITS.md`). Les textes, logos et images d'exemple du site ne sont pas couverts, et l'accès automatique (API) a ses propres conditions. |
 | UniRig | Bon : code et modèle de calcul sous licence MIT. Il ne change pas les droits du personnage de départ : c'est la licence de ce personnage qui compte, y compris une mention « NoAI ». |
+| dream-loop (boucle avec une image cible) | Bon pour la méthode : licence MIT. L'image cible, faite par une IA, sert seulement de repère : elle ne doit être ni dans le jeu, ni dans ses textures, ni dans l'export. Vérifie aussi qu'elle ne montre pas de marque ou de lieu protégé qu'on recopierait, et qu'aucune capture envoyée à une IA ne contient un élément « NoAI ». |
 | Hunyuan3D (Tencent) | Refusé : la licence exclut l'Union européenne, le Royaume-Uni et la Corée du Sud, et interdit d'y utiliser aussi les résultats. |
 | Photo transformée en 3D (MapAnything et autres) | À éviter : la licence de l'outil ne donne aucun droit sur l'objet, le lieu ou la personne photographiés. |
 
