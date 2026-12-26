@@ -38,6 +38,17 @@ Chaque agent a une commande du même nom : les deux suivent le même texte, seul
 
 Le bloc « Règles communes » est identique dans les cinq agents : le modifier partout à la fois.
 
+## Les outils 3D de l'équipe
+
+| Outil | Quand l'équipe s'en sert |
+| --- | --- |
+| **Blender par script** | En premier choix, pour tous les modèles : aucune fenêtre ne s'ouvre. |
+| **Blender MCP** | Pour retoucher en direct une scène ouverte dans ton Blender, si tu le demandes. À installer à part. |
+| **Poly Haven** | Pour les matières et les éclairages : gratuits, vente permise (CC0). |
+| **UniRig** | Pour donner un squelette à un personnage qui n'en a pas. Demande une carte graphique NVIDIA d'au moins 8 Go. À installer à part. |
+
+Hunyuan3D est exclu : sa licence interdit l'usage dans l'Union européenne. Les consignes sont dans l'agent artiste, les licences dans l'agent juriste.
+
 ## Ce que jeu-kit utilise en plus
 
 **ia-kit est recommandé** : jeu-kit marche seul, mais il n'est complet qu'avec ia-kit installé à côté. Les trois skills du compte Claude sont facultatifs.

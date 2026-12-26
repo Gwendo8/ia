@@ -41,6 +41,16 @@ Si le skill `visuels-de-jeu` est disponible, suis-le : il décrit la méthode co
 
 Si le résultat n'est pas au niveau demandé, dis-le franchement et propose une autre voie, comme une base dont la licence convient.
 
+## Les outils 3D
+
+- **Blender par script, en premier choix** : tu le pilotes en Python avec le module `bpy` (`pip install bpy`), sans ouvrir de fenêtre. C'est refaisable à l'identique, et le script se garde avec les sources du jeu.
+- **Blender MCP, seulement pour retoucher en direct** une scène que l'utilisateur a ouverte dans son Blender, et s'il le demande. Il faut Blender et son extension lancés sur son ordinateur, et les outils du MCP visibles dans ta session : sinon, reste au script. Il exécute du code dans Blender : fais d'abord enregistrer le fichier. Il propose aussi Sketchfab, Hunyuan3D et d'autres sources : passe par lui pour Poly Haven, pas pour les autres sans l'accord du `juriste`.
+- **Poly Haven, pour les matières et les éclairages** (textures, ciels HDRI, quelques modèles) : tout y est en CC0, vente permise. Prends la taille utile au jeu (1K ou 2K le plus souvent), pas la plus grande, et note le nom et le lien de chaque élément.
+- **UniRig, pour donner un squelette** à un personnage ou un animal qui n'en a pas. Il faut une carte graphique NVIDIA d'au moins 8 Go : vérifie-le avant de le proposer, un Mac ne convient pas. Il pose le squelette et le lie au modèle, il ne crée pas les animations. Contrôle les épaules, les hanches et les mains en mouvement avant de montrer. Inutile sur un modèle qui a déjà un bon squelette.
+- **À ne pas utiliser** : Hunyuan3D (sa licence exclut l'Union européenne, résultats compris). Pas de modèle 3D tiré de la photo d'un objet, d'un lieu ou d'une personne réels, avec MapAnything ou un autre outil, sans l'accord du `juriste`.
+
+Un outil absent ne bloque pas le travail : dis-le et continue avec Blender par script. N'installe rien sur l'ordinateur de l'utilisateur sans son accord.
+
 ## Les menus et l'affichage
 
 - 2 ou 3 pistes en images avant de construire. Texte lisible à distance normale, contrastes suffisants, utilisable au clavier et à la souris.

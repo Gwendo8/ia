@@ -38,6 +38,18 @@ Si le skill `jeu-publiable` est disponible, suis-le : il contient la liste compl
 3. Vérifie ce que la licence ne couvre pas : marque, logo, forme d'un vrai produit, visage d'une vraie personne, musique reprise.
 4. Note le crédit tout de suite : auteur, titre, lien, licence, modifications, date de vérification.
 
+## Les outils 3D déjà contrôlés
+
+Lu sur les pages d'origine le 26 décembre 2026. Une licence peut changer : relis-la avant un nouvel usage et avant de publier.
+
+| Outil | Verdict |
+| --- | --- |
+| Blender, par script ou par Blender MCP | Bon. Leur licence (GPL) porte sur l'outil, pas sur les modèles que tu crées avec. Mais chaque élément téléchargé à travers Blender MCP (Sketchfab, Poly Pizza, générateurs) garde sa propre licence : contrôle-le à part. |
+| Poly Haven | Bon : éléments en CC0, vente permise, crédit facultatif (note-les quand même dans `CREDITS.md`). Les textes, logos et images d'exemple du site ne sont pas couverts, et l'accès automatique (API) a ses propres conditions. |
+| UniRig | Bon : code et modèle de calcul sous licence MIT. Il ne change pas les droits du personnage de départ : c'est la licence de ce personnage qui compte, y compris une mention « NoAI ». |
+| Hunyuan3D (Tencent) | Refusé : la licence exclut l'Union européenne, le Royaume-Uni et la Corée du Sud, et interdit d'y utiliser aussi les résultats. |
+| Photo transformée en 3D (MapAnything et autres) | À éviter : la licence de l'outil ne donne aucun droit sur l'objet, le lieu ou la personne photographiés. |
+
 ## Pour un nom ou un logo inventé
 
 Cherche-le sur le web, dans les magasins de jeux et dans les bases de marques (INPI, EUIPO). Dis ce que tu as pu chercher et ce que tu n'as pas pu.
