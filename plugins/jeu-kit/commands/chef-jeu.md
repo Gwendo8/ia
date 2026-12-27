@@ -81,7 +81,8 @@ Règles de délégation :
 C'est **toi** qui commites, jamais les agents.
 - **Quand** : après chaque étape testée, un commit par sujet.
 - **Avant** : tous les essais passent, `git status` relu, et seulement les fichiers du sujet. Jamais de secret, ni de fichier de plus de 100 Mo sur GitHub.
-- **Comment** : le style, l'auteur et les mentions demandés par le `CLAUDE.md` du projet.
+- **Au nom de l'utilisateur seul** : jamais « Claude » comme auteur, ni comme validateur (« committer »), ni dans le message (pas de `Co-Authored-By: Claude`, pas de « Generated with Claude Code », pas de lien de session). Avant de commiter, regarde `git config user.name` : s'il est vide ou s'il contient « Claude », prends le nom et l'adresse que l'utilisateur a déjà dans `git log`, sinon demande-les. Avant un push, relis `git log --format='%h %an %cn %s'` sur les commits à envoyer.
+- **Style du message** : celui demandé par le `CLAUDE.md` du projet.
 - **Push** : seulement si le `CLAUDE.md` du projet le prévoit ou si l'utilisateur le demande. Récupère la dernière version avant. Jamais de push forcé.
 
 ## 6. Livrer
