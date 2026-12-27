@@ -124,6 +124,7 @@ L'utilisateur veut garder une trace de chaque étape : c'est **toi** qui commite
 - **Quand** : après l'initialisation, à la fin de chaque étape validée (base, design…), et pour le back et le front à chaque **fonctionnalité** terminée (pas un seul gros commit à la fin). Attends qu'un agent ait fini avant de commiter son travail, pour ne jamais enregistrer un état à moitié fait.
 - **Avant** : vérifie toi-même que lint, tests (et build pour le front) passent dans les dossiers concernés.
 - **Comment** : un commit par sujet, message en français au format `type(portée): résumé` (`chore`, `feat`, `fix`, `docs`, `test`…), avec une ou deux lignes de détail si utile. N'ajoute que les fichiers du sujet (`git add <chemins>`), jamais de secrets (`.env`). Le hook pre-commit lance lint-staged et la synchro de `PROJET.md` : s'il échoue, montre l'erreur, corrige la cause, et ne contourne jamais avec `--no-verify`.
+- **Au nom de l'utilisateur seul** : jamais « Claude » comme auteur, comme validateur (« committer ») ou dans le message (pas de `Co-Authored-By: Claude`, ni de signature Claude Code).
 - **Après** : signale le commit à l'utilisateur (message et contenu en une ligne).
 - **Jamais de push** ni de dépôt distant sans demande explicite de l'utilisateur.
 
