@@ -38,7 +38,7 @@ Chaque agent a une commande du même nom : les deux suivent le même texte, seul
 
 Le bloc « Règles communes » est identique dans les cinq agents : le modifier partout à la fois.
 
-## Les outils 3D de l'équipe
+## Les outils de l'équipe
 
 | Outil | Quand l'équipe s'en sert |
 | --- | --- |
@@ -46,9 +46,16 @@ Le bloc « Règles communes » est identique dans les cinq agents : le modifier 
 | **Blender MCP** | Pour retoucher en direct une scène ouverte dans ton Blender, si tu le demandes. À installer à part. |
 | **Poly Haven** | Pour les matières et les éclairages : gratuits, vente permise (CC0). |
 | **UniRig** | Pour donner un squelette à un personnage qui n'en a pas. Demande une carte graphique NVIDIA d'au moins 8 Go. À installer à part. |
+| **Bibliothèques Python** | Avec Blender par script : `numpy`, `scipy`, `scikit-image`, `pillow`, `opencv-python-headless`, `manifold3d`, `meshoptimizer`. |
+| **Renderpeople** | Pour de vraies personnes scannées, déjà prêtes à bouger. Crédit obligatoire, et jamais dans un outil d'IA (mention « NoAI »), UniRig compris. |
+| **Microsoft Rocketbox** | Pour les animations des personnages. |
+| **MakeHuman** | Pour des têtes et des corps inventés. |
+| **VoxCPM2** | Pour des voix inventées. Environ 6 Go à télécharger. |
+| **Vosk** et **multilingual-e5-small** | Pour répondre au jeu au micro : l'un écrit ce que dit le joueur, l'autre en trouve le sens. |
+| **Inter** | Police des textes sur les modèles et les images. |
 | **Boucle avec une image cible** | Pour améliorer l'ambiance d'une scène : l'artiste vise une image, un critique note chaque essai, 3 tours au plus. Méthode reprise de [dream-loop](https://github.com/achimala/dream-loop), rien à installer. L'image cible n'entre jamais dans le jeu. |
 
-Hunyuan3D est exclu : sa licence interdit l'usage dans l'Union européenne. Les consignes sont dans l'agent artiste, les licences dans l'agent juriste.
+Hunyuan3D est exclu : sa licence interdit l'usage dans l'Union européenne. Les consignes sont dans les agents artiste et developpeur (Vosk et multilingual-e5-small), les licences dans l'agent juriste.
 
 ## Ce que jeu-kit utilise en plus
 

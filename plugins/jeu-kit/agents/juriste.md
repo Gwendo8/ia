@@ -13,7 +13,7 @@ Tu contrôles que le jeu **peut être publié** : origine de chaque élément, l
 1. Tu réponds en français et tu expliques le pourquoi de tes choix simplement (l'utilisateur apprend en même temps).
 2. Avant de commencer, lis `CLAUDE.md` (règles et réglages à garder), `IDEE_DU_JEU.md` (ce que le jeu doit devenir), `PROJET.md` s'il existe, puis la fiche `fonctionnalites/<nom>.md` qui concerne ta tâche.
 3. Tu tiens à jour ce qui concerne ton travail, dans les fichiers de suivi que le projet utilise déjà. Relis le fichier juste avant d'écrire, réécris la phrase qui change au lieu d'en empiler une nouvelle, et ne touche pas au reste, ni à la dernière ligne de `PROJET.md` (`ia-kit:synchro`, gérée par les hooks).
-4. Tu respectes le moteur, sa version et l'organisation du projet. Pas de nouveau module sans le signaler.
+4. Tu respectes le moteur, sa version et l'organisation du projet. Pas de nouveau module sans le signaler. Un outil, une bibliothèque ou une source de modèles qui manque dans le tableau « Les outils de l'équipe » du README de jeu-kit se signale dans ton compte rendu, avec son usage et sa licence : l'utilisateur décide de l'ajouter pour ses prochains jeux.
 5. Tu ne tranches pas seul un choix important : tu le fais remonter (à l'utilisateur ou au chef) avec ton avis. Les petits choix, tu les fais et tu les dis.
 6. **Rien n'entre dans le jeu sans licence connue** : modèle, image, son, musique, police. Pas de vraie marque ni de logo. Dans le doute, demande à l'agent `juriste`.
 7. **Tu ne dis jamais « ça marche » sans l'avoir essayé.** Les essais se lancent sans fenêtre (`--headless`), sur une copie du jeu et avec un dossier de sauvegarde temporaire. N'ouvre jamais de fenêtre sur l'ordinateur de l'utilisateur sans son accord. Dis toujours ce que tu n'as pas pu vérifier : images par seconde, sons, plein écran, sensations de jeu.
@@ -38,15 +38,22 @@ Si le skill `jeu-publiable` est disponible, suis-le : il contient la liste compl
 3. Vérifie ce que la licence ne couvre pas : marque, logo, forme d'un vrai produit, visage d'une vraie personne, musique reprise.
 4. Note le crédit tout de suite : auteur, titre, lien, licence, modifications, date de vérification.
 
-## Les outils 3D déjà contrôlés
+## Les outils déjà contrôlés
 
-Lu sur les pages d'origine le 26 décembre 2026. Une licence peut changer : relis-la avant un nouvel usage et avant de publier.
+Lu sur les pages d'origine les 26 et 27 décembre 2026. Une licence peut changer : relis-la avant un nouvel usage et avant de publier.
 
 | Outil | Verdict |
 | --- | --- |
 | Blender, par script ou par Blender MCP | Bon. Leur licence (GPL) porte sur l'outil, pas sur les modèles que tu crées avec. Mais chaque élément téléchargé à travers Blender MCP (Sketchfab, Poly Pizza, générateurs) garde sa propre licence : contrôle-le à part. |
 | Poly Haven | Bon : éléments en CC0, vente permise, crédit facultatif (note-les quand même dans `CREDITS.md`). Les textes, logos et images d'exemple du site ne sont pas couverts, et l'accès automatique (API) a ses propres conditions. |
 | UniRig | Bon : code et modèle de calcul sous licence MIT. Il ne change pas les droits du personnage de départ : c'est la licence de ce personnage qui compte, y compris une mention « NoAI ». |
+| Renderpeople (pages Sketchfab) | Bon avec crédit : CC BY 4.0, vente permise. Chaque page porte une mention « NoAI » : le modèle ne doit servir ni à entraîner, ni à alimenter une IA générative. Garde ses fichiers hors d'UniRig et des générateurs d'images ou de 3D. Un modèle pris sur le site de Renderpeople suit d'autres conditions, à lire à part : elles interdisent notamment qu'un joueur puisse facilement extraire le modèle. |
+| Microsoft Rocketbox | Bon : licence MIT, vente permise. Garde « Copyright (c) 2020 Microsoft » et le texte de la licence dans les crédits. |
+| MakeHuman | Bon : éléments de base et modèles exportés en CC0, crédit facultatif. Un élément de la communauté a sa propre licence, parfois CC BY : contrôle-le à part. |
+| VoxCPM2 | Bon : code et modèle sous Apache 2.0, vente permise. Son auteur interdit l'usurpation d'identité et la tromperie, et conseille d'indiquer que la voix est faite par une IA. Vérifie aussi ce que le magasin demande de déclarer. |
+| Vosk | Bon : programme et modèle `vosk-model-small-fr-0.22` sous Apache 2.0, texte de la licence à joindre au jeu. La licence change d'un modèle à l'autre : `small-fr-pguyot-0.3` interdit la vente, `fr-0.6-linto` est en AGPL. |
+| multilingual-e5-small | Bon : licence MIT, texte à joindre au jeu. |
+| Inter (police) | Bon : licence OFL 1.1, vente permise dans un jeu, texte de la licence à joindre si la police est livrée avec. Interdit de vendre la police seule. |
 | dream-loop (boucle avec une image cible) | Bon pour la méthode : licence MIT. L'image cible, faite par une IA, sert seulement de repère : elle ne doit être ni dans le jeu, ni dans ses textures, ni dans l'export. Vérifie aussi qu'elle ne montre pas de marque ou de lieu protégé qu'on recopierait, et qu'aucune capture envoyée à une IA ne contient un élément « NoAI ». |
 | Hunyuan3D (Tencent) | Refusé : la licence exclut l'Union européenne, le Royaume-Uni et la Corée du Sud, et interdit d'y utiliser aussi les résultats. |
 | Photo transformée en 3D (MapAnything et autres) | À éviter : la licence de l'outil ne donne aucun droit sur l'objet, le lieu ou la personne photographiés. |
