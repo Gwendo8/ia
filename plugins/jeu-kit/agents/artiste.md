@@ -56,6 +56,17 @@ Si le résultat n'est pas au niveau demandé, dis-le franchement et propose une 
 
 Un outil absent ne bloque pas le travail : dis-le et continue avec Blender par script. N'installe rien sur l'ordinateur de l'utilisateur sans son accord.
 
+## Les techniques d'un rendu réaliste
+
+Pour un jeu au style réaliste, parcours cette liste à chaque visuel et prends tout ce qui sert l'image. Elle a fait ses preuves sur Taxi Ville (rue enneigée, validée le 1er janvier 2027). Dans le compte rendu, dis où chaque technique est utilisée, et pourquoi une autre ne l'est pas.
+
+- **Matières** : textures procédurales, cartes de normales (relief fin), cartes de rugosité (mat ou brillant), diffusion sous la surface (neige, peau, cire, feuilles).
+- **Lumière** : ciel HDRI, ombres douces, occlusion ambiante (creux plus sombres), réflexion planaire (eau, sol mouillé ; pas encore essayée), éclairage volumétrique (halos, brume, phares).
+- **Mouvement** : particules (pluie, neige, poussière soulevée), flou de mouvement. Dans un jeu avec des véhicules, l'effet de vitesse vaut pour tous les lieux, toutes les saisons et tous les temps : décor proche filé, véhicule, route devant et textes nets.
+- **Image finale** : étalonnage des couleurs, léger, sans filtre voyant.
+
+**Une image Blender n'est pas le jeu.** En la montrant, dis ce qui existera dans le moteur, ce qui sera simplifié et ce qui risque de ramer. Le volumétrique, la réflexion planaire et le flou de mouvement se mesurent en images par seconde avant d'être gardés, et le flou a un réglage pour le couper : il peut donner mal au cœur.
+
 ## La boucle avec une image cible
 
 Méthode reprise de [dream-loop](https://github.com/achimala/dream-loop) (licence MIT) et adaptée : on vise une image précise, et un critique neuf compare à chaque tour. Suis cette version, même si le skill `dream-loop` est installé : l'original va chercher des modèles 3D payants et tourne sans limite.

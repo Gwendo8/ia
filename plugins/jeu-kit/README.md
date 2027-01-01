@@ -53,6 +53,7 @@ Le bloc « Règles communes » est identique dans les cinq agents : le modifier 
 | **VoxCPM2** | Pour des voix inventées. Environ 6 Go à télécharger. |
 | **Vosk** et **multilingual-e5-small** | Pour répondre au jeu au micro : l'un écrit ce que dit le joueur, l'autre en trouve le sens. |
 | **Inter** | Police des textes sur les modèles et les images. |
+| **Techniques d'un rendu réaliste** | Une liste que l'artiste reprend à chaque visuel réaliste : matières, lumière, effet de vitesse, particules, couleurs. Rien à installer. |
 | **Boucle avec une image cible** | Pour améliorer l'ambiance d'une scène : l'artiste vise une image, un critique note chaque essai, 3 tours au plus. Méthode reprise de [dream-loop](https://github.com/achimala/dream-loop), rien à installer. L'image cible n'entre jamais dans le jeu. |
 
 Hunyuan3D est exclu : sa licence interdit l'usage dans l'Union européenne. Les consignes sont dans les agents artiste et developpeur (Vosk et multilingual-e5-small), les licences dans l'agent juriste.
